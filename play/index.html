@@ -4229,7 +4229,7 @@ SoeActions.uniques.sort((a,b)=>a.uniqueData.icon-b.uniqueData.icon);
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.ForgeRules=factory();})(typeof self!=='undefined'?self:this,function(){'use strict';
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,bits=m=>(m&1)+(m>>1&1)+(m>>2&1);
 // 손맛 값. 단계가 0이면 쉽고 1이면 가장 어렵다. 시험 전 가설이다.
-// 로건이 해 본 뒤 바꿀 값은 여기 한곳에 있다.
+// 해 본 뒤 바꿀 값은 여기 한곳에 있다.
 const FEEL={
  sweepMs:1020,      // +0 에서 표시가 한 번 건너가는 시간(ms)
  speedUp:1.45,      // +14 에서 표시가 몇 배 빠른가
