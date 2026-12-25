@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>쇠울음 망치질 비교</title>
+<title>쇠울음 망치질 비교</title><link rel="icon" href="data:,">
 <style>
 :root{--ink:#f3ead8;--dim:#a79d8f;--gold:#ffcf6b;--fire:#ff9a3c;--sky:#8fe3ea;--bg:#0d111b;--line:#3a3442}
 *{box-sizing:border-box}
@@ -71,7 +71,7 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0;min
    <h2>추천</h2>
    <div id="note"><b>C 진자</b>를 추천합니다. 표시가 가운데에서 가장 빨라서 누르는 순간이 망치를 내려치는 순간처럼 느껴집니다. 가운데를 지날 때 나는 작은 소리로 박자를 익힐 수 있어 처음에도 쉽고 높은 단계에서도 손이 늡니다.
 
-숫자는 모두 시험 전 가설입니다. 승급 확률과 자국 보너스는 임시값입니다.</div>
+확률, 재료, 자국 숫자는 성장 부서의 값이고 모두 시험 전 가설입니다. 표시 속도와 빛나는 곳 너비는 이 시제품이 정한 가설입니다.</div>
   </div>
  </div>
 </div>
@@ -423,7 +423,7 @@ function draw(ts){const W=L.W,H=L.H,red=reduced(),v=V(),inf=info(),k=L.k;
  if(G.burst&&!G.burst.success){const e=ts-G.burst.t;g.fillStyle='rgba(6,10,20,'+.3*clamp(1-e/900)+')';g.fillRect(0,0,W,H);}
  if(G.flash){const e=ts-G.flash.t,a=G.flash.a*Math.exp(-e/95);if(a<.004)G.flash=null;else{g.globalCompositeOperation='lighter';g.fillStyle='rgba('+G.flash.col+','+a+')';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';}}
  g.save();g.translate(sx*.3,sy*.3);hud(ts);g.restore();
- for(const p of G.pops){const e=ts-p.t,q=clamp(e/90),s=1.7-.7*easeOut(q),long=p.gains&&p.gains.length,a=clamp(1-(e-(long?1050:520))/380)*(p.kill?clamp(1-(ts-p.kill)/110):1);g.save();g.translate(p.x,p.y-easeOut(e/700)*L.span*.05);g.save();g.rotate(p.rot);g.scale(s,s);text(p.text,0,0,'800 '+p.size+'px '+FONT,p.col,'center',a,'#1a0f08',5);g.restore();
+ for(const p of G.pops){const e=ts-p.t,q=clamp(e/90),s=1.7-.7*easeOut(q),long=p.gains&&p.gains.length,a=clamp(1-(e-(long?1050:520))/380)*(p.kill?clamp(1-(ts-p.kill)/34):1);g.save();g.translate(p.x,p.y-easeOut(e/700)*L.span*.05);g.save();g.rotate(p.rot);g.scale(s,s);text(p.text,0,0,'800 '+p.size+'px '+FONT,p.col,'center',a,'#1a0f08',5);g.restore();
   if(long)p.gains.forEach((t,i)=>{const ga=clamp((e-40-i*70)/120)*a,gy=p.size*.72+10+i*24;g.font='800 16px '+FONT;const w=g.measureText(t).width+22;rr(-w/2,gy-12,w,24,12);g.globalAlpha=ga*.86;g.fillStyle='#1a1009';g.fill();g.globalAlpha=ga;g.strokeStyle='#ffd36b';g.lineWidth=1.2;g.stroke();text(t,0,gy+.5,'800 15px '+FONT,'#fff1b0','center',ga);});g.restore();}
  if(PROBE&&G.fx.some(f=>f.kind==='hit'&&f.t===ts)){g.fillStyle='#fff';g.fillRect(0,H-10,10,10);}
  if(G.phase==='result'&&ts>=G.cardAt)resultCard(ts);
