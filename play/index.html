@@ -1763,12 +1763,48 @@ dialog input:focus-visible {
 }
 .rs-affix {
   font-size: 12px;
-  line-height: 1.45;
+  line-height: 1.5;
   color: #c3cbd6;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+}
+.rs-affix > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  white-space: nowrap;
+}
+.rs-affix i {
+  font-style: normal;
+}
+.rs-affix .base {
+  margin-bottom: 2px;
+  font-size: 13px;
+  color: var(--ink, #f3ead9);
+}
+.rs-affix .base b {
+  font-size: 17px;
+  line-height: 1.2;
+}
+.rs-affix .good b {
+  color: var(--gold);
+}
+/* 얻은 장비 하나를 크게 본다. 안의 카드는 가방의 것이다(lobby/screens.css) */
+#rs-peek {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #050404b8;
+}
+#rs-peek[hidden] {
+  display: none;
+}
+#rs-peek .sc-cmp {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 480px;
+  max-height: 100%;
+  margin: 0 auto;
 }
 .rs-foot {
   margin-top: auto;
@@ -2372,12 +2408,14 @@ position:fixed;inset:0;overflow:hidden;background:var(--paper);color:var(--ink);
 .lb-main header b{color:var(--ink);font-size:16px}
 .lb .lb-set{padding:0;border:0;background:none;box-shadow:none;font-size:14px;color:var(--muted)}
 .lb-stage{position:relative;flex:1;min-height:0}
-.lb .lb-power{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:end;width:min(100%,340px);margin:0 auto;padding:11px 18px 12px;text-align:left}
+.sc-top{position:relative;width:min(100%,340px);margin:0 auto}
+.lb .lb-power{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:end;width:100%;margin:0;padding:11px 18px 12px;text-align:left}
 .sc-pw{grid-area:1/2/3/3;line-height:1;font-size:14px;color:var(--muted);white-space:nowrap}.sc-pw strong{margin-left:4px;font:400 44px/1 var(--serif);color:var(--gold);font-variant-numeric:tabular-nums}
 .sc-who{font-size:15px;color:var(--muted)}.sc-who b{margin-right:4px;font-size:17px;color:var(--ink)}
 .sc-meter{align-self:center;height:6px;border-radius:3px;background:#0008;overflow:hidden}.sc-meter i{display:block;height:100%;background:linear-gradient(90deg,#c98b3c,#f6d28b)}
 .sc-need{grid-column:1/3;margin-top:4px;font-size:13px;line-height:1.4;color:var(--muted)}.sc-need em{font-weight:700}
-.lb .sc-match{position:relative;z-index:1;display:block;margin:8px auto 0;font-size:14px}
+.sc-el{display:block;margin-top:8px}
+.lb .sc-match{position:absolute;z-index:1;right:12px;bottom:-1px;display:flex;align-items:center;min-height:44px;padding:0 6px;border:0;background:none;box-shadow:none;font-size:13px}.sc-match b{padding:4px 10px;border-radius:4px;background:#1b1410;box-shadow:inset 0 0 0 1px var(--edge);color:var(--gold);white-space:nowrap}
 /* 단이를 눌러도 내 캐릭터가 열린다 */
 .lb-who{position:absolute;left:14%;right:14%;top:120px;bottom:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lb-who span{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:6px 14px;border-radius:99px;background:#000a;box-shadow:inset 0 0 0 1px var(--edge);color:var(--gold);font-size:14px;white-space:nowrap}
@@ -2435,7 +2473,7 @@ position:fixed;inset:0;overflow:hidden;background:var(--paper);color:var(--ink);
 .lb-aim{outline:2px dashed var(--gold);outline-offset:-3px;border-radius:5px}
 .lb-land{animation:lb-land .35s}@keyframes lb-land{0%{box-shadow:0 0 0 3px #fff3c7;filter:brightness(1.8)}}
 /* 아이폰 브라우저처럼 위아래 띠가 있는 화면. 주인의 화면은 393x671 이다 */
-@media(max-height:700px){.lb{--go:62px;--seat:70px}.lb-main{gap:8px}.lb .lb-power{padding:7px 14px 8px}.sc-pw strong{font-size:36px}.lb-seat img{width:34px;height:34px}.lb-who{top:100px}.lb-who span{bottom:4px}}
+@media(max-height:700px){.lb{--go:62px;--seat:70px}.lb-main{gap:8px}.lb .lb-power{padding:7px 14px 8px}.lb .sc-match{bottom:-5px}.sc-pw strong{font-size:36px}.lb-seat img{width:34px;height:34px}.lb-who{top:100px}.lb-who span{bottom:4px}}
 @media(prefers-reduced-motion:reduce){.lb *{animation:none!important}}
 /* 화면을 다 쓰는 판: 내 캐릭터, 가방, 비교, 대장간. 모양의 바탕은 proto/ui2 다 */
 .lb .sc-page{position:relative;height:100%;max-height:none;border:0;border-radius:0;background:var(--paper)}
@@ -2450,7 +2488,7 @@ position:fixed;inset:0;overflow:hidden;background:var(--paper);color:var(--ink);
 .lb .sc-tabs button[aria-pressed=true]{background:#1b1410;box-shadow:inset 0 0 0 1px var(--edge);color:var(--gold);font-weight:700}.sc-tabs small{display:block;font-size:12px}
 .lb .sc-iron{min-height:48px;padding:6px 14px;text-align:center;font-size:16px}.sc-iron em{margin-left:6px;font-size:13px;font-weight:600}
 /* 네 귀의 못 */
-.lb-power::after,.sc-sheet>div:not(.sc-etc)::after,.sc-cmp::after,.lb-dungeon::after{content:"";position:absolute;inset:5px;pointer-events:none;--n:radial-gradient(circle at 35% 35%,#b5a48c,#4a4138 55%,#0000 60%);background:var(--n) 0 0/7px 7px no-repeat,var(--n) 100% 0/7px 7px no-repeat,var(--n) 0 100%/7px 7px no-repeat,var(--n) 100% 100%/7px 7px no-repeat}
+.lb-power::after,.sc-sheet>div::after,.sc-cmp::after,.lb-dungeon::after{content:"";position:absolute;inset:5px;pointer-events:none;--n:radial-gradient(circle at 35% 35%,#b5a48c,#4a4138 55%,#0000 60%);background:var(--n) 0 0/7px 7px no-repeat,var(--n) 100% 0/7px 7px no-repeat,var(--n) 0 100%/7px 7px no-repeat,var(--n) 100% 100%/7px 7px no-repeat}
 .lb .lb-dungeon{position:relative}
 
 /* 장비 칸 */
@@ -2465,35 +2503,36 @@ position:fixed;inset:0;overflow:hidden;background:var(--paper);color:var(--ink);
 .lb-slot.on .sc-ic{box-shadow:inset 0 0 0 2px var(--gold),0 0 12px #ecc77e88}
 
 /* 단이와 낀 넷. 가방의 위쪽은 늘 같은 높이다 */
-.lb-doll{flex:none;position:relative;height:136px;overflow:hidden;background:radial-gradient(50% 90% at 18% 60%,#e9973a33,#0000 70%)}
+.lb-doll{flex:none;position:relative;height:146px;overflow:hidden;background:radial-gradient(50% 90% at 18% 60%,#e9973a33,#0000 70%)}
 .lb-doll canvas{position:absolute;left:-146px;top:2px;width:420px;height:330px;pointer-events:none}
 .lb-doll .sc-slots{position:absolute;right:10px;top:8px;display:grid;grid-template-columns:repeat(4,58px);gap:4px}
 .lb-doll:not(.sc-full) .sc-ic{width:54px;height:54px}.lb-doll:not(.sc-full) small{max-width:58px;font-size:12px}
-.sc-keys{position:absolute;right:8px;bottom:6px;min-width:calc(100% - 126px);margin:0;display:flex;justify-content:space-between;gap:7px;padding:4px 7px 5px;border:1px solid #0b0a09;border-radius:5px;background:var(--iron);box-shadow:var(--plate);font-size:12px;color:var(--muted);white-space:nowrap}
-.sc-keys b{font:400 16px/1.2 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}.sc-keys .total b{color:var(--gold)}
+.sc-keys{position:absolute;right:8px;bottom:6px;left:118px;margin:0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;padding:3px 10px 4px;border:1px solid #0b0a09;border-radius:5px;background:var(--iron);box-shadow:var(--plate);font-size:12px;line-height:1.2;text-align:center;color:var(--muted);white-space:nowrap}
+.sc-keys b{display:block;font:400 18px/1.1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}.sc-keys .total b{color:var(--gold)}
 
 /* 내 캐릭터 */
 .sc-page>.lb-body:has(.sc-full){display:flex;flex-direction:column;padding:10px 14px 0}
-.sc-trio{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.lb .sc-trio button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;padding:2px}
-.sc-trio b{font:400 28px/1.05 var(--serif);font-variant-numeric:tabular-nums}.sc-trio .total b{color:var(--gold)}
-.lb .sc-trio .on,.lb .sc-row.on{box-shadow:inset 0 0 0 1px var(--gold);background-color:#ecc77e14}
+.sc-quad{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lb .sc-quad button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;padding:2px}
+.sc-quad b{font:400 25px/1.1 var(--serif);font-variant-numeric:tabular-nums}.sc-quad .total b{color:var(--gold)}
+.lb .sc-quad .on,.lb .sc-row.on{box-shadow:inset 0 0 0 1px var(--gold);background-color:#ecc77e14}
 .lb-doll.sc-full{flex:1 0 190px;height:auto;margin:0 -14px;background:radial-gradient(60% 55% at 50% 58%,#e9973a33,#0000 70%)}
 .sc-full canvas{left:0;top:4px;width:100%;height:118%}
 .sc-full::after{content:"";position:absolute;inset:auto 0 0;height:40px;background:linear-gradient(180deg,#0d0b0a00,var(--paper));pointer-events:none}
 .sc-full .sc-slots{inset:8px 12px auto;z-index:1;grid-template-columns:86px 86px;justify-content:space-between;gap:6px 0}
-.sc-sheet{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
-.sc-sheet>div:not(.sc-etc){position:relative;padding-bottom:4px;border:1px solid #0b0a09;border-radius:5px;background:var(--iron);box-shadow:var(--plate)}
+.sc-sheet{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc-sheet>div{position:relative;padding-bottom:4px;border:1px solid #0b0a09;border-radius:5px;background:var(--iron);box-shadow:var(--plate)}
 .sc-sheet h3{margin:0;padding:7px 16px 5px;font-size:13px;letter-spacing:.2em}
 .lb .sc-row{display:flex;justify-content:space-between;align-items:center;gap:4px;width:100%;padding:0 10px;border:0;border-top:1px solid #0b0a09;border-radius:0;background:none;box-shadow:inset 0 1px 0 #3b342e;text-align:left;white-space:nowrap}
 .sc-row span{color:var(--muted);font-size:14px}.sc-row b{font-size:15px;font-variant-numeric:tabular-nums}.sc-row.zero :is(b,span){color:#a09480;font-weight:400}
-.sc-etc{grid-column:1/3;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.lb .sc-etc .sc-row{flex-direction:column;justify-content:center;gap:0;padding:2px 4px;border:0;border-radius:4px;background:#191512;box-shadow:inset 0 0 0 1px #3b342e}.sc-etc span{font-size:13px}
 .sc-foot{flex:none;display:grid;gap:10px;padding:10px 14px var(--low)}
-.sc-tip{margin:0;min-height:84px;padding:6px 12px;display:flex;flex-direction:column;justify-content:center;gap:1px;border-radius:5px;background:#141110;box-shadow:inset 0 0 0 1px #3b342e;font-size:14px}.sc-tip b{color:var(--gold)}
-.sc-tip code,.sc-form{font:600 13px/1.35 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.sc-tip{min-height:128px;padding:8px 12px;display:flex;flex-direction:column;justify-content:center;gap:4px;border-radius:5px;background:#141110;box-shadow:inset 0 0 0 1px #3b342e;font-size:14px;line-height:1.4;word-break:keep-all}.sc-tip p{margin:0;color:var(--muted)}.sc-tip p b{color:var(--ink)}.sc-tip.said{justify-content:flex-start}
+.sc-said{display:flex;justify-content:space-between;align-items:baseline}.sc-said b{color:var(--gold);font-size:15px}.sc-said strong{font:400 22px/1 var(--serif);font-variant-numeric:tabular-nums}
+.sc-parts{display:flex;flex-wrap:wrap;gap:4px 6px;margin:2px 0;padding:0;list-style:none}.sc-parts li{display:flex;gap:6px;align-items:baseline;padding:2px 8px;border-radius:4px;background:#211d1a;font-size:13px}.sc-parts span{color:var(--muted)}.sc-parts b{font-variant-numeric:tabular-nums}
+.sc-tip code{font:13px/1.35 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--muted)}
+.lb .sc-tip button{align-self:flex-start;margin:-6px 0 -8px -12px;border:0;background:none;box-shadow:none;font-size:13px;text-decoration:underline;text-underline-offset:3px}
 
-/* 가방의 격자. 왼쪽에 불씨가 세로로 서고 오른쪽 아래가 기본 옵션이다. 둘이 겹치지 않는다 */
+/* 가방의 격자. 왼쪽에 불꽃이 세로로 서고 오른쪽 아래가 기본 옵션이다. 둘이 겹치지 않는다 */
 .lb-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 6px}
 .lb-grid>i{aspect-ratio:1;border:1px solid #0b0a09;border-radius:4px;background:#12100e;box-shadow:inset 0 0 0 1px #2b2622,inset 0 0 12px #000c}
 .lb .lb-cell{position:relative;aspect-ratio:1;min-width:0;min-height:0;padding:0;-webkit-touch-callout:none}
@@ -2507,46 +2546,73 @@ position:fixed;inset:0;overflow:hidden;background:var(--paper);color:var(--ink);
 .lb-cell .sc-embers{position:absolute;left:4px;bottom:3px;flex-direction:column-reverse;gap:0}.lb-cell .sc-embers svg{width:9px;height:11px}
 .sc-hint p{flex:0 0 100%;margin:0;text-align:center;font-size:14px;line-height:1.5;color:var(--muted)}.lb .sc-hint button{min-height:48px}
 
-/* 비교와 카드. 결과 셋과 끼기는 바닥에 붙고 줄만 그 위에서 민다 */
-.lb .sc-cmp{position:relative;flex:none;flex-wrap:nowrap;flex-direction:column;gap:0;max-height:calc(100% - 320px);padding:8px 12px var(--low);border-radius:8px 8px 0 0;background:var(--iron);box-shadow:inset 0 1px 0 #62584d,inset 0 0 0 1px #3b342e,0 -14px 30px #000c}
-.sc-page.open .sc-hint{display:none}
-.sc-top{flex:none;display:flex;align-items:center;gap:6px;margin:0 6px 4px}.sc-top b{flex:1;color:var(--gold)}
-.lb .sc-top button{flex:none;min-width:60px;min-height:44px;padding:0 10px;border:0;background:none;box-shadow:none;font-size:14px;color:var(--muted)}.lb .sc-top button[aria-pressed]{margin-right:auto;box-shadow:inset 0 0 0 1px var(--edge);color:var(--gold)}
-.sc-scroll{flex:1 1 auto;min-height:60px;overflow-y:auto;scrollbar-width:none}.sc-scroll::-webkit-scrollbar{display:none}
-.sc-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sc-head{display:grid;grid-template-columns:44px 1fr;column-gap:8px;align-items:center;min-width:0;padding:5px 8px 7px;border-radius:4px;background:#12100e;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g) 55%,#000)}
-.sc-head small{grid-column:1/3}.sc-head.new small{color:var(--gold);font-weight:700}.sc-head img{grid-row:2/5;width:44px;height:44px;object-fit:contain}
-.sc-head b{font-size:15px;line-height:1.25;color:var(--g);word-break:keep-all}.sc-head span{font-size:13px;color:var(--muted)}.sc-head.none{display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px #3b342e}.sc-head.none span{margin:auto}
-.sc-lines{margin:6px 0 0;padding:0;list-style:none}
-.sc-lines li{display:grid;grid-template-columns:1fr 124px 1fr 16px;align-items:center;gap:4px;min-height:26px;font-size:14px;font-variant-numeric:tabular-nums}.sc-lines li+li{border-top:1px solid #ffffff10}
-.sc-lines i{text-align:right}.sc-lines span{text-align:center;line-height:1.2}.sc-lines b{font-weight:600}.sc-lines em{font-size:13px;text-align:right}.sc-lines small{display:block}
-.sc-lines .up :is(b,em),.sc-lines .up :is(b,em) *{color:var(--up)}.sc-lines .down :is(b,em),.sc-lines .down :is(b,em) *{color:var(--down)}.lb .sc-lines li{color:var(--ink)}.sc-lines:has(span small) li{grid-template-columns:1fr 154px 1fr 16px}.sc-lines.one:has(span small) li{grid-template-columns:1fr auto}.sc-lines span small{white-space:nowrap}
-.sc-lines .sc-no{color:#a09480!important;font-weight:400}
-.sc-star,.sc-lines b .sc-star,.sc-lines .up b .sc-star,.sc-lines .down b .sc-star{margin-left:3px;color:var(--gold);text-shadow:0 0 8px #ecc77e}
-.sc-lines .base{min-height:40px}.sc-lines .base :is(i,b){font:400 28px/1 var(--serif)}.sc-lines .base span{color:var(--gold)}.sc-lines .base .sc-no{font:400 16px/1 inherit}
-.sc-lines.one li{grid-template-columns:1fr auto;min-height:38px;padding:0 6px}.sc-lines.one span{text-align:left;font-size:15px}.sc-lines.one b{font-size:17px}.sc-lines.one .base b{font-size:28px}.sc-lines .off{opacity:.65}
-.sc-subs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px;font-size:13px;color:var(--muted)}.sc-subs>div{display:flex;flex-wrap:wrap;justify-content:center;align-content:start;gap:2px 8px}.sc-subs.left{display:block}.sc-subs.left>div{justify-content:flex-start}
-.lb .sc-subs button{min-height:44px;margin:-6px 0;padding:0 8px;border:0;background:none;box-shadow:none;font-size:13px;text-decoration:underline;text-underline-offset:3px}
-.sc-sub{margin:8px 0 2px;font-size:13px;color:var(--gold)}
-.sc-own{margin:4px 0 0;padding-top:4px;border-top:1px solid #ffffff1a;font-size:13px;line-height:1.35;color:#ff9d42}
-.sc-form,.sc-legend{margin:6px 0 0;font-size:13px;line-height:1.35}.sc-legend{color:var(--muted)}
-.sc-cmp .lb-ask{flex:none;padding-top:6px}
-.sc-act{flex:none;display:grid;grid-template-columns:1fr 118px;gap:10px;margin-top:8px}
-.sc-diff{margin:0;padding:2px 8px;list-style:none;border-radius:4px;background:#12100e;box-shadow:inset 0 0 0 1px #3b342e}
-.sc-diff li{display:grid;grid-template-columns:1fr auto 14px auto 48px;align-items:center;gap:4px;min-height:27px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.sc-diff li+li{border-top:1px solid #ffffff10}
-.sc-diff :is(i,u){color:var(--muted);font-weight:400;text-align:center}.sc-diff em{font-size:13px;text-align:right}.sc-diff .up :is(b,em){color:var(--up)}.sc-diff .down :is(b,em){color:var(--down)}.lb .sc-diff li:is(.up,.down){color:var(--ink)}
-.sc-diff .total{min-height:36px}.sc-diff .total span{color:var(--gold)}.sc-diff .total b{font:400 25px/1 var(--serif)}
-.lb .sc-put b{font:400 22px/1.3 var(--serif)}.lb .sc-put.dull b{font-size:17px}.lb .sc-put.dull small{color:var(--down)}
-.sc-more{flex:none;display:flex;gap:8px;margin-top:8px}.sc-more button{min-height:44px;font-size:14px}.sc-more b{font-weight:600}.sc-stack{flex:none;display:grid;gap:6px;margin-top:8px}
+/* ---------- 장비 카드 ----------
+   가방, 교체, 비교, 정리 화면, 대장간이 함께 쓴다. 머리와 위력 한 줄과 단추는 붙고 세 묶음만 민다.
+   제목은 회색, 숫자는 흰색이다. 금색은 높게 나온 값에만 쓴다 */
+.sc-page.open .sc-hint,.sc-page.open .sc-tabs{display:none}
+.sc-page.open>.lb-body{flex:none;padding:0 12px;overflow:visible}
+.sc-page.open .lb-grid{display:flex;margin:8px 0;overflow-x:auto;scrollbar-width:none}.sc-page.open .lb-grid::-webkit-scrollbar{display:none}
+.lb .sc-page.open .lb-cell{flex:none;width:64px}
+@media(pointer:fine){.sc-page.open .lb-grid{padding-bottom:4px;scrollbar-width:thin;scrollbar-color:var(--edge) #0000}.sc-page.open .lb-grid::-webkit-scrollbar{display:block;height:6px}}
+.sc-page.versus .lb-doll{display:none}
+.lb .sc-cmp{position:relative;flex:1 1 0;min-height:0;flex-wrap:nowrap;flex-direction:column;gap:8px;padding:12px 14px var(--low);border-radius:8px 8px 0 0;background:radial-gradient(120% 190px at 22% 0,color-mix(in srgb,var(--w) 30%,#0000),#0000 78%),var(--iron);box-shadow:inset 0 2px 0 color-mix(in srgb,var(--g) 70%,#000),inset 0 0 0 1px #3b342e,0 -14px 30px #000c}
+.gr-head{flex:none;display:flex;align-items:center;gap:12px;min-width:0}
+.gr-head>div:not(.gr-tools){flex:1;min-width:0}
+.gr-head small,.gr-pair small{display:block;font-size:12px;color:var(--muted)}
+.gr-head b{display:block;font:400 21px/1.25 var(--serif);color:var(--g);word-break:keep-all}
+.gr-head span{font-size:14px;color:var(--ink)}
+.gr-pic{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:5px;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--w) 50%,#1b1713),#12100e 72%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g) 65%,#000),inset 0 0 16px #000a,0 0 18px color-mix(in srgb,var(--w) 30%,#0000)}
+.gr-pic img{width:92%;height:92%;object-fit:contain;filter:drop-shadow(0 4px 5px #000b)}
+.gr-tools{flex:none;align-self:flex-start;display:flex;margin:-6px -8px 0 0}
+.lb .gr-tools button{flex:none;min-width:44px;min-height:44px;padding:0 6px;border:0;background:none;box-shadow:none;font-size:13px;color:var(--muted)}.lb .gr-tools [aria-pressed=true]{color:var(--gold)}
+/* 장착하면 위력이 어떻게 되는가 */
+.lb .gr-say{flex:none;display:flex;align-items:center;gap:8px;width:100%;min-height:50px;margin:0;padding:5px 12px;border:0;border-radius:5px;background:#12100e;box-shadow:inset 3px 0 0 var(--t,#5d544a),inset 0 0 0 1px #3b342e;text-align:left;font-size:15px;color:var(--ink)}
+.lb .gr-say.up{--t:var(--up)}.lb .gr-say.down{--t:var(--down)}
+.gr-say span{flex:1;min-width:0}.gr-say em{color:var(--t);font-variant-numeric:tabular-nums}.gr-say small{display:block;font-variant-numeric:tabular-nums}
+.gr-say u{flex:none;padding:4px 10px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--edge);font-size:13px;color:var(--ink)}
+.sc-scroll{flex:1 1 auto;min-height:60px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.sc-scroll::-webkit-scrollbar{display:none}
+/* 세 묶음 */
+.lb .gr-t{display:flex;align-items:center;gap:8px;margin:12px 0 2px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted)}.gr-t:first-child{margin-top:0}.gr-t small{font-weight:400;letter-spacing:0}.gr-key{order:1}.gr-t::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#6d6255,#0000)}
+.sc-lines{margin:0;padding:0;list-style:none}
+.sc-lines li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;min-height:28px;font-size:16px;font-variant-numeric:tabular-nums}
+.sc-lines span{line-height:1.2}.sc-lines b{font-weight:700;white-space:nowrap}.sc-lines small{display:block;font-size:12px}
+.sc-lines .good b{color:var(--gold)}
+.sc-lines .base{min-height:38px;font-size:17px}.sc-lines .base :is(i,b){font:400 34px/1.05 var(--serif)}
+.gr-subs li{min-height:23px;font-size:14px;color:var(--muted)}.gr-subs b{font-weight:600;color:#d8cdbb}
+.sc-lines .off{opacity:.6}
+.sc-star,.sc-lines b .sc-star{margin-right:4px;color:var(--gold);text-shadow:0 0 8px #ecc77e}
+.sc-own small{margin-right:6px;color:var(--muted)}.sc-own+.sc-own{margin-top:2px}
+.sc-own{margin:10px 0 0;font-size:14px;line-height:1.4;color:#ff9d42}
+.sc-legend{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--muted);word-break:keep-all}
+.sc-scroll.long{-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),#0000);mask-image:linear-gradient(#000 calc(100% - 30px),#0000)}
+.gr-row{display:flex;justify-content:space-between;align-items:center}.gr-row .gr-tools{align-self:center;margin:0 -6px 0 0}
+.lb .gr-more{flex:none;min-height:44px;margin:2px 0 0 -12px;padding:0 12px;border:0;background:none;box-shadow:none;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+/* 비교. 왼쪽이 장착 중, 오른쪽이 고른 것이다 */
+.gr-pair{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gr-pair>div{display:grid;grid-template-columns:48px 1fr;column-gap:8px;align-content:center;min-width:0}
+.gr-pair .gr-pic{grid-row:1/4;align-self:center;width:48px;height:48px}.gr-pair .new small{color:var(--ink);font-weight:700}
+.gr-pair b{font-size:15px;line-height:1.2;color:var(--g);word-break:keep-all}.gr-pair>div>span:not(.gr-pic){font-size:13px;color:var(--muted)}.gr-pair .none{grid-template-columns:1fr;text-align:center}
+.lb .sc-lines li:has(i){grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr) 14px;gap:6px;min-height:26px;font-size:15px;color:var(--ink)}.lb .sc-lines li.base:has(i){min-height:36px}.sc-lines li.base :is(i,i~b){font-size:29px}
+.sc-lines li i{text-align:right;white-space:nowrap}.sc-lines li i~span{text-align:center;font-size:14px;color:var(--muted)}.sc-lines li em{font-size:12px;text-align:right}
+.lb .sc-lines .sub:has(i){min-height:23px;font-size:14px}.sc-lines .sub :is(i,b){font-weight:400}.sc-lines .base i~span{font-size:15px}
+.sc-lines .up :is(b,em){color:var(--up)}.sc-lines .down :is(b,em){color:var(--down)}
+.sc-lines .sc-no{font:400 14px/1 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#a09480}
+/* 단추. 장착은 오른쪽 아래의 넓은 것이고 분해는 왼쪽 끝에 떨어져 선다 */
+.gr-act{flex:none;display:flex;gap:14px}
+.lb .gr-act button{flex:1 1 0;min-width:0;min-height:54px;padding:4px;font-size:15px;line-height:1.25;white-space:nowrap}.lb .gr-act .wide{flex:2.2 1 0}
+.gr-act button b{font-weight:600}.gr-act .wide b,.gr-act .hot b{font:400 22px/1.3 var(--serif)}.gr-act small{font-size:12px}
+.sc-cmp .lb-ask{flex:none}
 
 /* 대장간 */
 .sc-four{flex:none;display:flex;justify-content:space-between;padding:10px 14px 4px}
 .lb .sc-four .lb-slot{width:82px;padding:4px 0}.lb .sc-four .on{box-shadow:inset 0 0 0 1px var(--gold);background:#ecc77e14}.sc-four .on .sc-ic{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g) 70%,#000),inset 0 0 12px #000c}
-.sc-item{flex:none;display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;margin:6px 14px 0;padding:7px 12px;border:1px solid #0b0a09;border-radius:5px;background:var(--iron);box-shadow:inset 0 1px 0 #62584d,inset 0 0 0 1px color-mix(in srgb,var(--g) 50%,#3b342e)}
-.sc-item img{width:52px;height:52px;object-fit:contain}.sc-item div>b{display:block;font:400 18px/1.25 var(--serif);color:var(--g)}.sc-item small{display:block}.sc-item>span:last-child{font-size:13px;color:var(--muted)}.sc-item [data-power]{display:block;font:400 25px/1.1 var(--serif);color:var(--gold)}
+.sc-item{flex:0 1 auto;min-height:0;position:relative;display:flex;flex-direction:column;gap:6px;max-height:56%;margin:6px 14px 0;padding:10px 12px 0;border-radius:5px;background:radial-gradient(120% 150px at 22% 0,color-mix(in srgb,var(--w) 26%,#0000),#0000 78%),var(--iron);box-shadow:inset 0 1px 0 #62584d,inset 0 0 0 1px color-mix(in srgb,var(--g) 50%,#3b342e)}
+.sc-item .gr-pic{width:60px;height:60px}.sc-item .gr-head b{font-size:18px}.gr-power{flex:none;text-align:right}.sc-item .gr-head .gr-power{font-size:13px;color:var(--muted)}.sc-item .gr-head .gr-power b{font:400 25px/1.1 var(--serif);color:var(--gold)}
+.sc-item .sc-scroll{min-height:0}.sc-forge>.lb-body{flex:1 0 100px}
+.lb .gr-brief{flex:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 2px;border:0;border-top:1px solid #ffffff14;border-radius:0;background:none;box-shadow:none;text-align:left}.gr-brief span:first-child{flex:1}.gr-brief small{display:block;font-size:12px;line-height:1.2}.gr-brief b{font:400 22px/1 var(--serif);font-variant-numeric:tabular-nums}.gr-brief u{margin-left:auto;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .sc-step{margin-top:12px;text-align:center;font:400 26px/1.2 var(--serif)}.sc-step b{font-weight:400;color:var(--gold)}.sc-step i{color:var(--muted)}
 .sc-gain{margin:4px 0 0;text-align:center;font-size:20px;font-weight:700}
-.sc-forge .sc-lines li{min-height:34px;font-size:15px}
+.sc-forge .lb-body .sc-lines li{min-height:34px;font-size:15px}
 .lb .sc-no3{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font-size:15px;font-weight:700;color:var(--muted)}.sc-no3 i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#2c2824;box-shadow:inset 0 0 0 1px #5d544a;font-size:13px}.sc-no3 small{margin-left:auto;text-align:right}
 .lb .sc-no3.now{color:var(--ink)}.sc-no3.now i{background:var(--gold);color:#1a1410;box-shadow:none}
 .sc-warn{margin:-2px 0 6px 30px;font-size:13px;color:var(--down)}
@@ -2556,11 +2622,10 @@ position:fixed;inset:0;overflow:hidden;background:var(--paper);color:var(--ink);
 .lb .sc-cand:disabled{filter:none}.sc-cand:disabled :is(span,b){color:#a09480;font-weight:400}
 .sc-bar2{position:relative;height:30px;overflow:hidden;border-radius:4px;background:linear-gradient(180deg,#0b0a09,#1b1816);box-shadow:inset 0 0 0 1px #3b342e,inset 0 3px 8px #000}
 .sc-bar2 :is(i,u){position:absolute;top:0;bottom:0}.sc-bar2 i{left:30%;right:30%;background:#c8853a55}.sc-bar2 u{left:43%;right:43%;background:linear-gradient(180deg,#ffe9a6,#ff9a3c);box-shadow:0 0 14px #ffb347}.sc-bar2 b{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 8px #fff}
-/* 낮은 화면. 견주는 동안 탭을 접고 위쪽을 줄인다 */
-@media(max-height:760px){.sc-page.open .sc-tabs{display:none}.sc-page.open .lb-doll{height:92px}.sc-page.open .sc-keys{display:none}.lb .sc-page.open .sc-cmp{max-height:calc(100% - 226px)}.lb .sc-four{padding-top:4px}.sc-four .sc-ic{width:50px;height:50px}.sc-trio b{font-size:24px}.lb .sc-trio button{min-height:52px}}
-/* 좁은 화면. 위력, 초당 피해, 생존력이 99,999 여도 견주는 줄이 한 줄에 선다 */
-@media(max-width:430px){.sc-diff li{grid-template-columns:1fr auto 10px auto 44px;gap:3px}.sc-diff span{white-space:nowrap}.sc-diff em{font-size:12px}.sc-diff .total b{font-size:22px}}
-@media(max-width:374px){.sc-act{grid-template-columns:1fr 104px;gap:8px}.sc-diff .total b{font-size:20px}}
+/* 낮은 화면. 장비를 보는 동안 단이를 접고 카드를 조인다. 360 x 640 에서 옵션 넷과 셋이 한 화면에 든다 */
+@media(max-height:760px){.sc-page.open .lb-doll{display:none}.sc-page.open .lb-grid{margin:6px 0}.lb .sc-page.open .lb-cell{width:58px}.lb .sc-cmp{gap:6px;padding-top:9px}.sc-cmp .gr-pic{width:66px;height:66px}.gr-pair .gr-pic{width:44px;height:44px}.gr-head b{font-size:19px}.lb .gr-t{margin-top:7px}.sc-lines li{min-height:25px;font-size:15px}.sc-lines .base{min-height:32px}.sc-lines .base :is(i,b){font-size:28px}.gr-subs li{min-height:21px;font-size:13px}.lb .gr-say{min-height:46px}.lb .gr-act button{min-height:48px}
+.lb .sc-four{padding-top:4px}.sc-four .sc-ic{width:50px;height:50px}.sc-item .gr-pic{width:48px;height:48px}.sc-quad b{font-size:22px}.lb .sc-quad button{min-height:52px}.sc-tip{min-height:64px}}
+@media(max-width:374px){.lb .sc-lines li:has(i){grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr) 12px;gap:4px;font-size:14px}.sc-lines li i~span{font-size:13px}.sc-page>.lb-body:has(.sc-full){padding:10px 10px 0}.sc-sheet{gap:6px}.lb .sc-row{padding:0 7px;gap:2px}.sc-row span,.sc-row b{font-size:13px}.sc-quad{gap:4px}.sc-quad b{font-size:20px}.lb-doll:not(.sc-full) .sc-ic{width:50px;height:50px}.sc-keys{left:100px;padding:3px 7px 4px}.sc-keys b{font-size:16px}}
 .mp{position:absolute;inset:0;z-index:2;background:#05070d;color:#f2ecdf;overflow:hidden}
 .mp-in{position:absolute;inset:0;max-width:480px;margin:auto;overflow:hidden}
 .mp-road{position:absolute;inset:0;background:#0b0c14 50% 0/cover no-repeat}
@@ -2799,7 +2864,7 @@ html,body{overscroll-behavior:none;touch-action:none}#top{top:calc(0px + env(saf
         ><button id="credits">만든 사람과 허락</button
         ><button id="reset">처음부터</button
         ><span id="era-saves"></span>
-        <p id="settings-foot"><span id="save-state"></span><span>베타 1.6</span></p>
+        <p id="settings-foot"><span id="save-state"></span><span>베타 1.6.1</span></p>
         <p id="screen-state"></p>
       </dialog>
       <dialog id="reset-dialog">
@@ -4753,9 +4818,9 @@ SoeActions.uniques.sort((a,b)=>a.uniqueData.icon-b.uniqueData.icon);
         haste: ["공격 속도", "Attack Speed"],
         crit: ["치명타 확률", "Critical Chance"],
         critdmg: ["치명타 피해", "Critical Damage"],
-        reach: ["공격 범위", "Attack Range"],
-        width: ["공격 넓이", "Width"],
-        echo: ["메아리 피해", "Echo Damage"],
+        reach: ["공격 거리", "Range"],
+        width: ["공격 폭", "Width"],
+        echo: ["추가타 피해", "Extra Hit Damage"],
         burn: ["불 피해", "Fire Damage"],
         vigor: ["생명력", "Life"],
         armor: ["방어력", "Armor"],
@@ -4793,23 +4858,23 @@ SoeActions.uniques.sort((a,b)=>a.uniqueData.icon-b.uniqueData.icon);
       short: { mend: ["처치 시 회복", "Life on Kill"], find: ["장비 획득", "Gear Find"], scrap: ["쇳조각 획득", "Shard Find"] },
       // 스탯이 싸움에서 하는 일
       does: {
-        dps: ["1초 동안 주는 피해다. 크면 떼가 빨리 녹는다.", "Damage dealt each second."],
+        dps: ["1초 동안 주는 피해다. 크면 몹이 빨리 쓰러진다.", "Damage dealt each second."],
         tough: ["방어력과 피해 감소까지 셈해서 버틸 수 있는 피해의 양이다.", "How much damage you can take, with armor counted."],
-        total: ["초당 피해와 생존력을 곱한 값이다.", "Damage per second times toughness."],
+        total: ["장비와 레벨을 모두 셈한 숫자 하나다. 크면 더 먼 맵에서 이긴다.", "One number for all your gear and level."],
         power: ["한 번 칠 때 몹 하나에게 주는 피해다.", "Damage dealt to one foe with one hit."],
         haste: ["1초에 휘두르는 횟수다.", "Swings each second."],
-        crit: ["크게 들어갈 확률이다.", "Chance for a hit to be critical."],
-        critdmg: ["크게 들어갈 때의 피해다. 200%면 두 배다.", "Damage of a critical hit. 200% is double."],
+        crit: ["치명타가 날 확률이다.", "Chance for a hit to be critical."],
+        critdmg: ["치명타가 났을 때의 피해다. 200%면 두 배다.", "Damage of a critical hit. 200% is double."],
         burn: ["벤 몹이 타면서 받는 피해다.", "Damage taken by a burning foe."],
         reach: ["무기가 닿는 거리다. 크면 한 번에 더 많이 벤다. 위력에는 세지 않는다.", "How far the weapon reaches. Not counted in power."],
         vigor: ["이만큼 맞으면 쓰러진다.", "You fall when this runs out."],
-        armor: ["맞는 피해를 줄인다. 아래의 받는 피해에 든다.", "Lowers the damage you take."],
+        armor: ["맞는 피해를 줄인다.", "Lowers the damage you take."],
         taken: ["몹의 피해에 이 비율을 곱해서 맞는다.", "Foe damage is multiplied by this."],
         guard: ["방어력이 줄인 뒤에 한 번 더 줄인다.", "Lowers damage once more after armor."],
-        mend: ["몹을 잡을 때마다 생명력을 채운다.", "Restores life for each kill."],
+        mend: ["몹 100마리를 처치하면 생명력을 이만큼 채운다.", "Life restored for every 100 kills."],
         stride: ["단이가 걷는 빠르기다. 위력에는 세지 않는다.", "Walking speed. Not counted in power."],
         find: ["장비가 하나 더 떨어질 확률이다. 위력에는 세지 않는다.", "Chance for one more item to drop. Not counted in power."],
-        scrap: ["던전에서 쇳조각을 더 받는다. 위력에는 세지 않는다.", "More shards from maps. Not counted in power."],
+        scrap: ["맵에서 쇳조각을 더 받는다. 위력에는 세지 않는다.", "More shards from maps. Not counted in power."],
       },
       // 장비에 붙는 줄의 세 갈래
       line: { base: ["기본 옵션", "Base Option"], mains: ["주 옵션", "Main Option"], subs: ["보조 옵션", "Minor Option"] },
@@ -4964,7 +5029,7 @@ SoeActions.uniques.sort((a,b)=>a.uniqueData.icon-b.uniqueData.icon);
     // 지금 쥔 것과 종류가 다른 무기. 위력으로 견주지 않는다(판정 40절).
     other: "써 볼까",
     otherWhy: "쥔 것과 종류가 다르다. 위력만으로 견줄 수 없다.",
-    otherKept: "가방에 두었다. 써 보려면 바꿔 낀다.",
+    otherKept: "가방에 두었다. 써 보려면 가방에서 교체한다.",
     // 무기의 강화가 권하는 것에 못 미칠 때
     blunt: (n) => "무기를 +" + n + "까지 강화하면 이길 만하다",
     // 오래 막혀 무기 강화의 값을 모으는 중일 때
@@ -4973,10 +5038,10 @@ SoeActions.uniques.sort((a,b)=>a.uniqueData.icon-b.uniqueData.icon);
     camp: {
       ask: (cost) => "쇳조각 " + cost + "개로 무기를 강화할 수 있다",
       forge: "강화",
-      wear: "낀다",
-      try: "써 볼까",
+      wear: "장착",
       power: "위력",
-      empty: "빈 칸",
+      empty: "빈 칸에 장착한다",
+      better: "지금 것보다 세다",
       stop: "로비로",
       next: "다음 맵",
       boss: "우두머리에게",
@@ -5322,7 +5387,7 @@ SoeActions.uniques.sort((a,b)=>a.uniqueData.icon-b.uniqueData.icon);
     OPEN = [["reach", "critdmg"], ["vigor"], ["haste", "crit"]],
     LINES = {
       critdmg: { say: "치명타가 더 아프다", name: "치명타 피해", value: 0.3 },
-      reach: { say: "더 멀리 닿는다", name: "공격 범위", value: 0.05 },
+      reach: { say: "더 멀리 닿는다", name: "공격 거리", value: 0.05 },
       vigor: { say: "더 오래 버틴다", name: "생명력", value: 0.07 },
       haste: { say: "더 빨리 휘두른다", name: "공격 속도", value: 0.05 },
       crit: { say: "치명타가 더 잦다", name: "치명타 확률", value: 0.05 },
@@ -15487,7 +15552,7 @@ window.SoeHeroPoses.spear = {"spear-idle":{"hand":[149,274],"tail":[294,301],"ax
     el.hidden = true;
     el.setAttribute("aria-label", "한 판 정리");
     el.innerHTML =
-      '<div id="rs-scroll"><div id="rs-left"><div id="rs-main"><img id="rs-art" alt="" hidden><div class="eyebrow" id="rs-eyebrow"></div><h1 id="rs-title"></h1><p id="rs-why"></p><details id="rs-more"><summary>점수와 경험치</summary><div id="rs-score"><span id="rs-score-label">점수</span><strong id="rs-total">0</strong><em id="rs-best"></em></div><div id="rs-parts"></div><div id="rs-xp"><div><span id="rs-xp-gain"></span><b id="rs-level"></b></div><div class="bar"><i id="rs-xp-fill"></i></div><small id="rs-xp-next"></small></div></details></div><div id="rs-gear"><h2 class="rs-sub">지금 낀 것</h2><div id="rs-worn"></div></div></div><div id="rs-loot"><div id="rs-book" hidden></div><div id="rs-loot-head"><h2 id="rs-loot-title"></h2><div id="rs-grades"></div></div><div id="rs-cards"></div><p id="rs-empty" hidden></p></div></div><div id="rs-dock"><div id="rs-pick" hidden><b id="rs-pick-name"></b><span id="rs-pick-sub"></span></div><div id="rs-go"><button id="rs-again" hidden>다시 하기</button><button id="rs-forge" class="primary"><b>대장간으로</b><small></small></button></div></div>';
+      '<div id="rs-scroll"><div id="rs-left"><div id="rs-main"><img id="rs-art" alt="" hidden><div class="eyebrow" id="rs-eyebrow"></div><h1 id="rs-title"></h1><p id="rs-why"></p><details id="rs-more"><summary>점수와 경험치</summary><div id="rs-score"><span id="rs-score-label">점수</span><strong id="rs-total">0</strong><em id="rs-best"></em></div><div id="rs-parts"></div><div id="rs-xp"><div><span id="rs-xp-gain"></span><b id="rs-level"></b></div><div class="bar"><i id="rs-xp-fill"></i></div><small id="rs-xp-next"></small></div></details></div><div id="rs-gear"><h2 class="rs-sub">장착 중</h2><div id="rs-worn"></div></div></div><div id="rs-loot"><div id="rs-book" hidden></div><div id="rs-loot-head"><h2 id="rs-loot-title"></h2><div id="rs-grades"></div></div><div id="rs-cards"></div><p id="rs-empty" hidden></p></div></div><div id="rs-peek" class="lb" hidden></div><div id="rs-dock"><div id="rs-pick" hidden><b id="rs-pick-name"></b><span id="rs-pick-sub"></span></div><div id="rs-go"><button id="rs-again" hidden>다시 하기</button><button id="rs-forge" class="primary"><b>대장간으로</b><small></small></button></div></div>';
     $("app").appendChild(el);
     const layer = document.createElement("div");
     layer.id = "rs-fx";
@@ -15708,8 +15773,8 @@ window.SoeHeroPoses.spear = {"spear-idle":{"hand":[149,274],"tail":[294,301],"ax
         ? ""
         : ctx.imageTag(i) +
           '<span><b style="color:' + C.GRADES[i.grade].color + '">' + i.name + "</b><small>" +
-          TEXT.camp.power + " " + fmt(pick.from) + " → <em>" + fmt(pick.to) + "</em>" + (pick.empty ? ", " + TEXT.camp.empty : "") + '</small></span><button id="camp-wear" class="primary">' +
-          (pick.other ? TEXT.camp.try : TEXT.camp.wear) + "</button>";
+          (pick.empty ? TEXT.camp.empty : TEXT.camp.better) + " <em>▲" + fmt(pick.to - pick.from) + "</em><br>" + TEXT.camp.power + " " + fmt(pick.from) + " → " + fmt(pick.to) + '</small></span><button id="camp-wear" class="primary">' +
+          TEXT.camp.wear + "</button>";
     el.hidden = !pick;
     put("camp-pick", html);
   }
@@ -16153,11 +16218,12 @@ window.SoeHeroPoses.spear = {"spear-idle":{"hand":[149,274],"tail":[294,301],"ax
         : null;
   }
   // ---------- 정리 화면 ----------
-  // 주 옵션만 적는다. 값은 가방과 같이 끼었을 때의 것이다. 다 더한 값은 내 캐릭터가 보인다.
-  const affixText = (item) =>
-    C.lines(ctx.dressed(item))
-      .mains.map((a) => a.name + " " + a.text)
-      .join(", ");
+  // 기본 옵션과 주 옵션을 한 줄에 하나씩 적는다. 값은 가방과 같이 장착했을 때의 것이다. 보조 옵션은 누르면 뜨는 카드에 있다.
+  const affixes = (item) => {
+    const l = C.lines(ctx.dressed(item)),
+      row = (a, cls) => '<span class="' + cls + '"><i>' + (window.SoeWords.ko.short[a.id] || a.name) + "</i><b>" + a.text + "</b></span>";
+    return row(l.base, "base") + l.mains.map((a) => row(a, a.top ? "good" : "")).join("");
+  };
   function kind(item) {
     return item.slot === "weapon"
       ? C.WEAPONS[item.weapon].name
@@ -16168,14 +16234,15 @@ window.SoeHeroPoses.spear = {"spear-idle":{"hand":[149,274],"tail":[294,301],"ax
   const power = (n) => "위력 " + (n > 0 ? "+" : "-") + fmt(Math.abs(n));
   function compareText(row) {
     if (row.on) return "장착 중";
+    if (row.gain > 0) return power(row.gain);
     if (ctx.tries(row.i)) return TEXT.other;
-    return row.gain > 0 ? power(row.gain) : "지금 것보다 약하다";
+    return Math.round(row.gain) < 0 ? "지금 것보다 약하다" : "지금 것과 같다";
   }
   function chips(i, on) {
     return (
       (on
         ? '<span class="rs-chip on">장착 중</span>'
-        : "") + (i.locked ? '<span class="rs-chip lock">보관</span>' : "")
+        : "") + (i.locked ? '<span class="rs-chip lock">잠금</span>' : "")
     );
   }
   function card(row, flip) {
@@ -16201,18 +16268,21 @@ window.SoeHeroPoses.spear = {"spear-idle":{"hand":[149,274],"tail":[294,301],"ax
         embers(i) +
         '</span></span><span class="rs-affix">' +
         (el ? '<b style="color:' + el.color + '">' + el.line + "</b><br>" : "") +
-        (u ? u.desc : affixText(i) || "추가 옵션 없음") +
+        (u ? u.desc + "<br>" : "") +
+        affixes(i) +
         '</span><span class="rs-foot">' +
         (up
           ? '<span class="rs-up">▲ ' + power(row.gain) + "</span>"
           : !row.on && ctx.tries(i)
             ? '<span class="rs-chip">' + TEXT.other + "</span>"
-            : "") +
+            : !row.on && Math.round(row.gain) < 0
+              ? '<span class="rs-chip">▼ ' + power(row.gain) + "</span>"
+              : "") +
         chips(i, row.on) +
         "</span>"
       : ctx.imageTag(i) +
         embers(i) +
-        (i.locked ? '<span class="rs-chip lock">보관</span>' : "");
+        (i.locked ? '<span class="rs-chip lock">잠금</span>' : "");
     return (
       '<button class="rs-card grade-' +
       i.grade +
@@ -16238,7 +16308,7 @@ window.SoeHeroPoses.spear = {"spear-idle":{"hand":[149,274],"tail":[294,301],"ax
       i.ilvl +
       ", " +
       compareText(row) +
-      (i.locked ? ", 보관" : "") +
+      (i.locked ? ", 잠금" : "") +
       '"><span class="rs-in"><span class="rs-front">' +
       front +
       "</span>" +
@@ -16415,7 +16485,7 @@ window.SoeHeroPoses.spear = {"spear-idle":{"hand":[149,274],"tail":[294,301],"ax
     const got = res.got;
     $("rs-loot-title").textContent =
       lost
-        ? "끼면 오르는 장비 " + rows.length + "개"
+        ? "장착하면 오르는 장비 " + rows.length + "개"
         : "얻은 장비 " + got + "개" + (rows.length < got ? ", 정리 뒤 " + rows.length + "개 남음" : "");
     $("rs-grades").innerHTML = [3, 2, 1, 0]
       .map((g) => {
@@ -16434,7 +16504,7 @@ window.SoeHeroPoses.spear = {"spear-idle":{"hand":[149,274],"tail":[294,301],"ax
     $("rs-empty").hidden = rows.length > 0;
     $("rs-empty").textContent = got
       ? lost
-        ? "더 끼울 것은 없다. 얻은 장비는 가방에 있다."
+        ? "더 장착할 것은 없다. 얻은 장비는 가방에 있다."
         : "모두 정리했다."
       : "이번 판에는 장비가 나오지 않았다.";
     if (!rows.some((r) => r.i.id === res.sel))
@@ -16494,6 +16564,7 @@ window.SoeHeroPoses.spear = {"spear-idle":{"hand":[149,274],"tail":[294,301],"ax
       $("rs-pick-sub").className = row.on || row.gain > 0 ? "up" : "";
       $("rs-pick-sub").textContent = compareText(row);
     }
+    drawPeek();
     ctx.notice($("rs-book"));
     $("rs-again").hidden = res.outcome !== "lost";
     const lead = ctx.lead(res.sel);
@@ -16505,7 +16576,7 @@ window.SoeHeroPoses.spear = {"spear-idle":{"hand":[149,274],"tail":[294,301],"ax
       // 말과 단추는 같은 장비를 가리킨다. 단추가 다른 장비로 데려가면 그것을 말한다.
       $("rs-why").innerHTML = (lead?.id && lead.id !== C.equipped(s).id ? "<b>" + lead.text + "</b><br>" : need.blunt ? "<b>" + TEXT.blunt(need.temper) + "</b><br>" : "") + window.SoeScreens.guide(need) + "<br>" + $("rs-why").innerHTML;
     // 안 낀 더 좋은 장비가 있으면 그것부터 끼러 간다.
-    $("rs-forge").querySelector("b").textContent = lead?.wear && lost ? "가방에서 낀다" : "로비로";
+    $("rs-forge").querySelector("b").textContent = lead?.wear && lost ? "가방에서 보기" : "로비로";
     $("rs-forge").querySelector("small").textContent = lead
       ? lead.act || lead.text
       : res.outcome === "won"
@@ -16517,6 +16588,14 @@ window.SoeHeroPoses.spear = {"spear-idle":{"hand":[149,274],"tail":[294,301],"ax
   function change() {
     ctx.save();
     render();
+  }
+  // 얻은 장비 하나를 크게 본다. 가방과 같은 카드다. 저장하지 않는다. 새로 고치면 닫혀 있다.
+  let peeked = null;
+  function drawPeek() {
+    const i = isOpen() && S().inventory.find((v) => v.id === peeked),
+      box = $("rs-peek");
+    box.hidden = !i;
+    box.innerHTML = i ? ctx.peek(i) : "";
   }
   function init(context) {
     ctx = context;
@@ -16533,8 +16612,16 @@ window.SoeHeroPoses.spear = {"spear-idle":{"hand":[149,274],"tail":[294,301],"ax
         return;
       }
       if (!b) return;
-      S().result.sel = Number(b.dataset.id);
+      S().result.sel = peeked = Number(b.dataset.id);
       change();
+    };
+    $("rs-peek").onclick = (e) => {
+      const b = e.target.closest("[data-peek]");
+      if (!b && e.target !== $("rs-peek")) return;
+      const id = peeked;
+      peeked = null;
+      drawPeek();
+      if (b?.dataset.peek === "go") toLobby(id);
     };
     // 끼기, 강화, 정리, 다음 던전은 모두 로비에서 한다. 새로 열린 맵이 골라져 있다.
     const close = () => {
@@ -16548,13 +16635,15 @@ window.SoeHeroPoses.spear = {"spear-idle":{"hand":[149,274],"tail":[294,301],"ax
       ctx.refresh();
       ctx.save();
     };
-    $("rs-forge").onclick = () => {
+    // id 를 넘기면 로비가 그 장비를 연 채로 뜬다.
+    const toLobby = (id) => {
       const s = S(),
         res = s.result;
       if (res.outcome === "won" && !res.step) s.depth = Math.min(res.depth + 1, s.unlocked);
-      ctx.toLobby(ctx.lead(res.sel)?.id);
+      ctx.toLobby(id);
       close();
     };
+    $("rs-forge").onclick = () => toLobby(ctx.lead(S().result.sel)?.id);
     $("rs-again").onclick = () => {
       const { step, depth } = S().result;
       close();
@@ -17193,7 +17282,7 @@ function hud(ts){const W=L.W,inf=S.inf,a=S.a,r=a.rolled,f=a.fails,x=18,dimc='#a7
    for(let i=0;i<3;i++){const have=S.rules.gradeAt(ART.weapon.markMask||0,i),h=a.hits[i],pend=pendOn&&h&&landedAt(i)&&gOf(h)>have?gOf(h):0,gd=Math.max(have,pend),cx=rx-7-(2-i)*17;g.save();g.translate(cx,ly);rr(-6,-6,12,12,3);g.fillStyle=have?JUDGE[GKEY[have]].color:'rgba(20,24,36,.85)';g.fill();g.lineWidth=1.3;g.strokeStyle=gd?JUDGE[GKEY[gd]].color:'#5c5546';g.stroke();g.restore();if(have===3)glow(cx,ly,13,.5,ART.gSky);}
    text(W<360?'품질':'이번 강화의 품질',rx-58,ly,'700 13px '+FONT,'#ffd98a','right',1,'#0b0d15',3);ly+=22;}
   const down=pv.total.changed&&!pv.total.up;
-  if(lines.length){text(failed?'오르지 않았다':down?'지금 낀 것보다 약하다':pv.sure?'반드시 오른다':'성공하면 오른다',rx,ly,'600 12px '+FONT,failed?'#8fa3ba':down?'#f4a7a0':pv.sure?'#a8e6cc':dimc,'right',1,'#0b0d15',3);ly+=19;
+  if(lines.length){text(failed?'오르지 않았다':down?'지금 것보다 약하다':pv.sure?'반드시 오른다':'성공하면 오른다',rx,ly,'600 12px '+FONT,failed?'#8fa3ba':down?'#f4a7a0':pv.sure?'#a8e6cc':dimc,'right',1,'#0b0d15',3);ly+=19;
    for(const ln of lines){const aft=failed?'그대로':ln.afterText;g.font='800 14px '+FONT;const wa=g.measureText(aft).width;text(aft,rx,ly,'800 14px '+FONT,failed?'#8fa3ba':ln.up?'#a8e6cc':'#f4a7a0','right',1,'#0b0d15',3);
     text(ln.name+' '+ln.beforeText+(failed?'':' →'),rx-wa-6,ly,'600 13px '+FONT,'#e6dcc8','right',1,'#0b0d15',3);ly+=19;}}
   else if(inf.kind==='promo'){text(pv.sure?'반드시 오른다':'성공하면',rx,ly,'600 12px '+FONT,dimc,'right',1,'#0b0d15',3);text(GRADES[inf.gradeTo].name+' 등급',rx,ly+19,'800 14px '+FONT,GRADES[inf.gradeTo].color,'right',1,'#0b0d15',3);text(p.newOptions?'새 옵션 '+p.newOptions+'개':'새 옵션 없음',rx,ly+38,'800 14px '+FONT,'#a8e6cc','right',1,'#0b0d15',3);}}
@@ -17411,7 +17500,7 @@ root.Forge=Forge;
       who: () => "위력이 클수록 단이가 세다",
       forge: () => "대장간에서 무기를 강화한다",
       go: () => "준비됐다. 싸우러 간다",
-      bag: () => "주운 장비를 끼면 더 세진다",
+      bag: () => "주운 장비를 장착하면 더 세진다",
       move: () => (keyboard() ? "W A S D 를 누르면 움직인다" : "화면을 끌면 움직인다"),
       hit: () => "떼에 다가가면 저절로 벤다",
       ring: () => (keyboard() ? "스페이스를 누르면 떼를 쓸어버린다" : "울림을 누르면 떼를 쓸어버린다"),
@@ -17494,7 +17583,7 @@ root.Forge=Forge;
     const box = document.createElement("dialog"),
       rows = [
         ["hunt", "떼에 다가가면 저절로 벤다"],
-        ["wear", "주운 장비를 끼면 세진다"],
+        ["wear", "주운 장비를 장착하면 세진다"],
         ["forge", "쇳조각으로 장비를 강화한다"],
         ["again", "지면 더 세져서 다시 간다"],
       ];
@@ -18700,24 +18789,25 @@ root.Forge=Forge;
       const c = word.charCodeAt(word.length - 1) - 0xac00;
       return word + (c >= 0 && c < 11172 && c % 28 ? a : b);
     },
-    // 불씨 넷. 주 옵션이 붙은 만큼 켜진다.
+    // 불꽃 넷. 주 옵션이 붙은 만큼 켜진다.
     EMBER = root.SoeWords.EMBER,
     embers = (on, most) => '<span class="sc-embers" aria-label="주 옵션 ' + on + '개">' + Array.from({ length: most }, (_, k) => '<svg class="' + (k < on ? "on" : "") + '" viewBox="0 0 12 14" aria-hidden="true"><path class="o" d="' + EMBER[0] + '"/><path class="c" d="' + EMBER[1] + '"/></svg>').join("") + "</span>";
   // 권하는 위력과 무기 강화(C.guide). 낀 무기가 모자라면 그 수만 모자람 색이다. 로비, 출발 단추, 진 화면이 함께 쓴다.
   const guide = (n) => "권장 위력 " + fmt(n.power) + (n.temper ? ", 무기 " + (n.blunt ? '<em class="blunt">+' + n.temper + "</em>" : "+" + n.temper) : "");
   // look(장비) 등급의 색과 이름, icon(장비) 그림, lines(장비) C.lines, kind(장비) 종류, extra(장비) 전설의 힘과 원소의 한 줄
-  function create({ look, icon, lines, kind, extra }) {
-    const color = (i) => ' style="--g:' + (i ? look(i).color : "#5d544a") + '"',
+  // most 는 옵션이 넘지 못하는 끝이다 { crit, guard, find, scrap }.
+  function create({ look, icon, lines, kind, extra, most = {} }) {
+    // --g 는 등급의 색, --w 는 카드 바탕의 빛이다. 희귀의 노랑은 어두운 쇠 위에서 탁한 풀빛이 되어 불빛으로 바꾼다.
+    const color = (i) => ' style="--g:' + (i ? look(i).color : "#5d544a") + (i ? ";--w:" + (i.grade === 2 ? "#d07f2c" : look(i).color) : "") + '"',
       marks = (i) => embers(i.mains.length, lines(i).most),
       bar = (title, right, back = "로비로") => '<header class="sc-bar"><button class="sc-back" data-do="close" aria-label="' + back + '">‹</button><h2>' + title + "</h2><span>" + right + "</span></header>",
       arrow = (n) => (n > 0 ? "▲" + fmt(n) : n < 0 ? "▼" + fmt(-n) : ""),
       tone = (n) => (n > 0 ? "up" : n < 0 ? "down" : ""),
-      star = (a) => a.text + (a.top ? '<u class="sc-star" aria-label="좋은 값">★</u>' : ""),
+      star = (a) => (a.top ? '<u class="sc-star" aria-label="높게 나온 값">★</u>' : "") + a.text,
       range = (a) => "나오는 값 " + a.least.replace(/^\+/, "") + " ~ " + a.most.replace(/^\+|^100마리에 \+/, ""),
-      legend = '<p class="sc-legend"><u class="sc-star">★</u> 는 나올 수 있는 값의 위쪽 4분의 1이다.</p>',
       // 낀 칸 하나. up 은 가방의 것으로 바꾸면 오르는 위력이다.
       slot = (k, i, { act = "slot", up = 0, on = false } = {}) =>
-        '<button class="lb-slot' + (on ? " on" : "") + '" data-do="' + act + '" data-slot="' + k + '"' + (i ? ' data-id="' + i.id + '"' : "") + color(i) + ' aria-label="낀 ' + W.slot[k] + ", " + (i ? i.name + ", " + look(i).name + ", +" + i.temper : "빈 칸") + (up > 0 ? ", 가방에 더 좋은 것이 있다" : "") + '"><span class="sc-ic">' + (i ? icon(i) : W.slot[k]) + (i && i.temper ? "<b>+" + i.temper + "</b>" : "") + "</span>" + (up > 0 ? '<em class="up">▲' + fmt(up) + "</em>" : "") + "<small>" + (i ? i.name : "빈 칸") + "</small></button>",
+        '<button class="lb-slot' + (on ? " on" : "") + '" data-do="' + act + '" data-slot="' + k + '"' + (i ? ' data-id="' + i.id + '"' : "") + color(i) + ' aria-label="장착 중인 ' + W.slot[k] + ", " + (i ? i.name + ", " + look(i).name + ", +" + i.temper : "빈 칸") + (up > 0 ? ", 가방에 더 좋은 것이 있다" : "") + '"><span class="sc-ic">' + (i ? icon(i) : W.slot[k]) + (i && i.temper ? "<b>+" + i.temper + "</b>" : "") + "</span>" + (up > 0 ? '<em class="up">▲' + fmt(up) + "</em>" : "") + "<small>" + (i ? i.name : "빈 칸") + "</small></button>",
       slots = (worn, more) => '<div class="sc-slots">' + GEAR_SLOTS.map((k) => slot(k, worn[k], more?.(k))).join("") + "</div>";
 
     // ---------- 로비 ----------
@@ -18726,11 +18816,12 @@ root.Forge=Forge;
       const n = d.need;
       return (
         '<header><button class="lb-set" data-do="settings">설정</button><span>쇳조각 <b>' + fmt(d.shards) + "</b></span></header>" +
-        '<div class="lb-stage"><button class="lb-power" data-do="power" aria-label="내 캐릭터 단이, 레벨 ' + d.level + ", 위력 " + fmt(d.power) + '">' +
+        // 약한 원소의 무기로 바꾸는 단추는 판 안, 원소를 적은 줄의 오른쪽에 선다. 단이를 가리지 않는다.
+        '<div class="lb-stage"><div class="sc-top"><button class="lb-power" data-do="power" aria-label="내 캐릭터 단이, 레벨 ' + d.level + ", 위력 " + fmt(d.power) + '">' +
         '<span class="sc-who"><b>단이</b> 레벨 ' + d.level + '</span><span class="sc-pw">위력 <strong data-power>' + fmt(d.shown) + '</strong></span>' + (n ? '<span class="sc-meter"><i style="width:' + Math.min(100, (d.power / n.power) * 100) + '%"></i></span>' : "") +
-        (n || d.match ? '<span class="sc-need">' + (n ? d.place + " " + guide(n) + ". " + (n.lack ? '<em class="down">위력이 ' + fmt(n.lack) + " 모자라다.</em>" + (d.better ? " 가방에 더 좋은 장비가 있다." : "") : n.blunt || d.hard ? "" : '<em class="up">넉넉하다.</em>') + (d.match ? "<br>" : "") : "") + (d.match ? d.match.text : "") + "</span>" : "") + "</button>" + (d.match?.id ? '<button class="sc-iron sc-match" data-do="match" data-id="' + d.match.id + '"><b>' + d.match.name + "</b></button>" : "") +
+        (n || d.match ? '<span class="sc-need">' + (n ? d.place + " " + guide(n) + ". " + (n.lack ? '<em class="down">위력이 ' + fmt(n.lack) + " 모자라다.</em>" + (d.better ? " 가방에 더 좋은 장비가 있다." : "") : n.blunt || d.hard ? "" : '<em class="up">넉넉하다.</em>') + (d.match && !d.match.id ? "<br>" : "") : "") + (d.match?.id ? '<span class="sc-el">' + d.match.text + "</span>" : d.match ? d.match.text : "") + "</span>" : "") + "</button>" + (d.match?.id ? '<button class="sc-match" data-do="match" data-id="' + d.match.id + '"><b>' + d.match.name + "</b></button>" : "") + "</div>" +
         '<div class="lb-who" data-do="power"><span>내 캐릭터 ›</span></div></div>' +
-        '<nav class="lb-row"><button class="lb-seat' + (d.better ? " call" : "") + '" data-do="bag"><img alt="" src="' + d.bagArt + '"><b>가방</b>' + (d.over ? '<em class="gold">넘친 짐 ' + d.over + "</em>" : d.better ? "<em>더 좋은 것 " + d.better + "</em>" : d.full ? '<em class="gold">가득 찼다</em>' : "") + "</button>" +
+        '<nav class="lb-row"><button class="lb-seat' + (d.better ? " call" : "") + '" data-do="bag"><img alt="" src="' + d.bagArt + '"><b>가방</b>' + (d.over ? '<em class="gold">넘친 장비 ' + d.over + "</em>" : d.better ? "<em>더 좋은 것 " + d.better + "</em>" : d.full ? '<em class="gold">가득 찼다</em>' : "") + "</button>" +
         '<button class="lb-seat lb-forge" data-do="work"><img alt="" src="' + d.hammer + '"><b>대장간</b>' + (d.forge ? '<em class="gold">' + d.forge + "</em>" : "") + "</button>" + d.book + "</nav>" +
         // 첫 맵을 깨기 전에는 지도가 없다. 할 일이 하나뿐이다.
         (d.map ? '<button class="lb-road" data-do="map" aria-label="지도, 다음은 ' + d.place + (d.owed ? ", 받을 보상이 있다" : "") + '">' + d.dots + "<span" + (d.owed ? ' class="gold">보상 ' + d.owed : ">지도") + " ›</span></button>" : '<div class="lb-road">' + d.dots + "</div>") +
@@ -18739,94 +18830,158 @@ root.Forge=Forge;
     }
 
     // ---------- 내 캐릭터 ----------
-    // rows 는 C.sheet 의 줄이다. 식은 재료의 이름과 값을 그대로 이어 적는다.
-    const SIGN = { x: " x ", "/": " ÷ ", "+": " + ", "-": " - ", "(": "(", ")": ")", 1: "1" },
-      formula = (r) => r.name + " " + r.text + " = " + r.how.map((p) => (typeof p === "string" ? SIGN[p] : p.name + " " + p.text)).join("");
-    function character({ level, rows, tip, worn, ups, better, skills }) {
-      const at = (group) => rows.filter((r) => r.group === group && r.value !== null),
-        rest = ["stride", "find", "scrap"],
+    // rows 는 C.sheet 의 줄이다. 첫눈에 보이는 것은 위력, 공격력, 방어력, 생명력이다. 초당 피해와 생존력은 위력의 "자세히" 안에만 있다.
+    const KEYS = ["total", "power", "armor", "vigor"],
+      ATTACK = ["haste", "crit", "critdmg", "burn", "reach"],
+      GUARD = ["guard", "mend", "stride", "find", "scrap"],
+      SIGN = { x: " x ", "/": " ÷ ", "+": " + ", "-": " - ", "(": "(", ")": ")", 1: "1" },
+      // 회복의 덤은 스탯의 "100마리에 +7.8"과 헷갈리지 않게 소수 둘째 자리까지 적는다. 적힌 대로 곱하면 적힌 위력이 나온다.
+      formula = (r) => r.name + " " + r.text + " = " + r.how.map((p) => (typeof p === "string" ? SIGN[p] : p.name + " " + (p.id === "mend" ? "덤 " + Math.round(p.value * 1e4) / 100 + "%" : p.text))).join(""),
+      percent = (v) => Math.round(v * 1000) / 10 + "%",
+      keyText = (r) => (r.id === "power" ? fmt(r.value) : r.text);
+    // 무엇이 더해졌는지. 식의 재료(how)를 더하기로 푼다. 줄은 [이름, 값, 덧글]이고 다 더하면 적힌 값이다. 반올림으로 어긋난 끝자리는 가장 큰 덧셈이 맡는다.
+    function parts(r, level) {
+      const v = Object.fromEntries((r.how || []).filter((p) => p.id).map((p) => [p.id, p.value])),
+        pct = r.id === "crit" || r.id === "critdmg",
+        per = r.id === "haste",
+        unit = pct ? 1000 : per ? 100 : 1,
+        beat = per && 1 / v.interval,
+        list = {
+          power: () => [["무기 공격력", v.weapon], ["레벨 " + level, v.weapon * v.level], ["옵션", v.weapon * (v.options || 0), v.options && "+" + percent(v.options)]],
+          armor: () => [["갑옷", v.coat], ["옵션", v.options]],
+          vigor: () => [["기본", v.base], ["레벨 " + level, v.level], ["목걸이", v.charm], ["옵션", v.options], ["무기의 치는 자리", v.picks && r.value - r.value / (1 + v.picks)]],
+          crit: () => [["기본", v.base], ["반지", v.ring], ["옵션", v.options]],
+          critdmg: () => [["기본", v.base], ["옵션", v.options]],
+          haste: () => [["무기", beat], ["옵션", beat * (v.options || 0), v.options && "+" + percent(v.options)], ["무기의 품질", beat * (v.marks || 0)]],
+        }[r.id]?.();
+      if (!list || !r.how) return [];
+      const rows = list.map(([name, n, note]) => ({ name, note, n: Math.round((n || 0) * unit) })).filter((x, k) => !k || x.n),
+        most = rows.slice(1).reduce((a, x) => (!a || x.n > a.n ? x : a), null);
+      if (most) most.n += Math.round(r.value * unit) - rows.reduce((n, x) => n + x.n, 0);
+      const show = (n) => (pct ? n / 10 + "%" : per ? (n / 100).toFixed(2) + "회" : fmt(n));
+      return rows.map((x, k) => ({ ...x, text: (k ? "+" : "") + show(x.n) }));
+    }
+    // 누른 숫자의 풀이. 뜻 한 줄, 더해진 것, 덧붙일 한 줄이다. more 는 위력의 자세히다.
+    function receipt(r, rows, level, more) {
+      const at = (id) => rows.find((x) => x.id === id),
+        list = parts(r, level),
+        cap = most[r.id] && r.value >= most[r.id] - 1e-9,
+        extra = {
+          power: () => "칠 때마다 " + r.text.replace("~", " ~ ") + " 사이에서 정해진다.",
+          armor: () => "피해 감소까지 셈해 몹의 피해를 " + at("taken").text + "만 받는다.",
+          guard: () => "방어력이 줄인 뒤에 한 번 더 줄인다. 둘을 셈해 몹의 피해를 " + at("taken").text + "만 받는다.",
+        }[r.id]?.();
+      return (
+        '<div class="sc-said"><b>' + r.name + "</b><strong>" + keyText(r) + "</strong></div><p>" + (r.id === "guard" ? "" : W.does[r.id]) + (extra ? " " + extra : "") + (cap ? " <b>최대 " + percent(most[r.id]) + "다. 넘는 옵션은 세지 않는다.</b>" : "") + "</p>" +
+        (list.length > 1 ? '<ul class="sc-parts">' + list.map((x) => "<li><span>" + x.name + (x.note ? " " + x.note : "") + "</span><b>" + x.text + "</b></li>").join("") + "</ul>" : "") +
+        (r.id === "total" ? '<button data-do="more" aria-expanded="' + !!more + '">' + (more ? "접기" : "자세히") + "</button>" + (more ? ["dps", "tough"].map((id) => "<p><b>" + at(id).name + " " + at(id).text + "</b> " + W.does[id] + "</p>").join("") + "<code>" + formula(r) + "</code>" : "") : "")
+      );
+    }
+    function character({ level, rows, tip, more, worn, ups, better, skills }) {
+      const get = (id) => rows.find((r) => r.id === id && r.value !== null),
         zero = (r) => /^\+?0%?$/.test(r.text),
         row = (r) => '<button class="sc-row' + (tip === r.id ? " on" : "") + (zero(r) ? " zero" : "") + '" data-do="tip" data-id="' + r.id + '"><span>' + (W.short[r.id] || r.name) + "</span><b>" + r.text + "</b></button>",
-        said = rows.find((r) => r.id === tip);
+        side = (name, ids) => "<div><h3>" + name + "</h3>" + ids.map(get).filter(Boolean).map(row).join("") + "</div>",
+        said = get(tip);
       return (
         bar("내 캐릭터", "단이, 레벨 " + level) +
-        '<div class="lb-body"><section class="sc-trio">' + at("head").map((r) => '<button class="' + r.id + (tip === r.id ? " on" : "") + '" data-do="tip" data-id="' + r.id + '"><small>' + r.name + "</small><b>" + r.text + "</b></button>").join("") + "</section>" +
+        '<div class="lb-body"><section class="sc-quad">' + KEYS.map(get).map((r) => '<button class="' + r.id + (tip === r.id ? " on" : "") + '" data-do="tip" data-id="' + r.id + '"><small>' + r.name + "</small><b>" + keyText(r) + "</b></button>").join("") + "</section>" +
         '<section class="lb-doll sc-full"><canvas aria-hidden="true"></canvas>' + slots(worn, (k) => ({ up: ups[k] })) + "</section>" +
         (skills ? '<div class="lb-row">' + skills + "</div>" : "") +
-        '<section class="sc-sheet"><div><h3>공격</h3>' + at("attack").map(row).join("") + "</div><div><h3>방어</h3>" + at("guard").filter((r) => !rest.includes(r.id)).map(row).join("") + '</div><div class="sc-etc">' + rows.filter((r) => rest.includes(r.id)).map(row).join("") + "</div></section></div>" +
-        '<div class="sc-foot"><p class="sc-tip" aria-live="polite">' + (said ? "<b>" + said.name + "</b><span>" + W.does[said.id] + "</span>" + (said.how ? "<code>" + formula(said) + "</code>" : "") : "<span>숫자를 누르면 싸움에서 하는 일과 식이 나온다.</span>") + "</p>" +
+        '<section class="sc-sheet">' + side("공격", ATTACK) + side("방어와 그 밖", GUARD) + "</section></div>" +
+        '<div class="sc-foot"><div class="sc-tip' + (said ? " said" : "") + '" aria-live="polite">' + (said ? receipt(said, rows, level, more) : "<p>숫자를 누르면 뜻과 더해진 것이 나온다.<br>장비를 누르면 옵션을 보고 교체한다.</p>") + "</div>" +
         '<button class="sc-iron' + (better ? " call" : "") + '" data-do="bag"><b>가방 열기</b>' + (better ? ' <em class="up">더 좋은 것 ' + better + "</em>" : "") + "</button></div>"
       );
     }
 
     // ---------- 가방 ----------
-    // 한 칸. 위에 오르는 위력, 왼쪽에 불씨, 아래 오른쪽에 기본 옵션의 값이다.
+    // 한 칸. 위에 오르는 위력, 왼쪽에 불꽃, 아래 오른쪽에 기본 옵션의 값이다.
     const cell = (r, { act = "open", fresh = false, sel = false } = {}) => {
       const i = r.item;
       return (
         '<button class="lb-cell' + (sel ? " sel" : "") + (r.gain > 0 || fresh ? "" : " dim") + '" data-do="' + act + '" data-id="' + i.id + '"' + color(i) + ' aria-label="' + [i.name, look(i).name, "주 옵션 " + i.mains.length + "개", r.gain > 0 ? "위력 +" + fmt(r.gain) : "", fresh ? "새것" : "", i.locked ? "잠금" : ""].filter(Boolean).join(", ") + '">' + icon(i) +
-        (r.gain > 0 ? '<em class="up">▲' + fmt(r.gain) + "</em>" : i.locked && i.grade < 3 ? "<em>잠금</em>" : "") + (fresh ? "<u></u>" : "") + marks(i) + "<small>" + lines(r.shown || i).base.text + "</small></button>"
+        (r.gain > 0 ? '<em class="up">▲' + fmt(r.gain) + "</em>" : i.locked && i.grade < 3 ? "<em>잠금</em>" : "") + (fresh ? "<u></u>" : "") + marks(i) + "<small>" + lines(r.shown || i).base.text.replace("+", "") + "</small></button>"
       );
     };
-    // d: { count, back, worn, total: 맨 위 셋, stats, tabs, stash, only, rows, pad, under: 격자 아래의 것, open: 비교나 카드, foot }
+    // d: { count, back, worn, head: C.sheet, stats, tabs, stash, only, rows, pad, under: 격자 아래의 것, open: 비교나 카드, foot }
     function bag(d) {
       return (
         bar("가방", d.count, d.back) +
         '<section class="lb-doll"><canvas aria-hidden="true"></canvas>' + slots(d.worn, (k) => ({ on: d.sel && d.worn[k]?.id === d.sel })) +
-        '<p class="sc-keys">' + d.head.map((r) => '<span class="' + r.id + '">' + r.name + " <b" + (r.id === "total" ? " data-power" : "") + ">" + r.text + "</b></span>").join("") + "</p></section>" +
+        '<p class="sc-keys">' + KEYS.map((id) => d.head.find((r) => r.id === id)).map((r) => '<span class="' + r.id + '">' + r.name + "<b" + (r.id === "total" ? " data-power" : "") + ">" + keyText(r) + "</b></span>").join("") + "</p></section>" +
         '<nav class="sc-tabs">' + d.tabs.map((t) => '<button data-do="' + t.act + '" data-tab="' + t.id + '" aria-pressed="' + t.on + '">' + t.name + "</button>").join("") + "</nav>" +
         '<div class="lb-body">' + d.body + "</div>" + (d.open || d.foot)
       );
     }
     const grid = (rows, opt, pad = 0) => '<div class="lb-grid">' + rows.map((r) => cell(r, opt(r))).join("") + "<i></i>".repeat(Math.max(0, pad - rows.length)) + "</div>";
 
-    // ---------- 비교와 카드 ----------
-    const head = (i, tag, cls = "") =>
-        i
-          ? '<div class="sc-head ' + cls + '"' + color(i) + "><small>" + tag + "</small>" + icon(i) + "<b>" + i.name + "</b><span>" + look(i).name + " " + kind(i) + (i.temper ? ", +" + i.temper : "") + "</span>" + marks(i) + "</div>"
-          : '<div class="sc-head none"><small>' + tag + "</small><span>빈 칸</span></div>",
-      none = '<u class="sc-no">없음</u>',
-      line = (name, a, b, d, cls = "", more = "") => '<li class="' + cls + " " + tone(d) + '"><i>' + a + "</i><span>" + name + more + "</span><b>" + b + '</b><em aria-hidden="true">' + (d > 0 ? "▲" : d < 0 ? "▼" : "") + "</em></li>",
-      subs = (l) => l.subs.map((a) => "<span>" + a.name + " " + a.text + "</span>").join(""),
-      asleep = (a) => (a && a.on === false ? "<small>+" + a.at + "에 깨어난다</small>" : ""),
-      own = (i) => (i && extra(i) ? '<p class="sc-own">' + extra(i) + "</p>" : "");
-    // 낀 것(a)과 고른 것(b, 낀 뒤의 모습)을 같은 줄에 세운다. rows 는 앞뒤의 C.sheet, buttons 는 끼기와 그 밖의 단추다.
-    function compare({ a, b, from, to, more, next, buttons, ask }) {
+    // ---------- 장비 카드 ----------
+    // 가방, 교체, 비교, 정리 화면, 대장간이 함께 쓴다. 기본, 주, 보조의 세 묶음이 뼈대다. 금색은 높게 나온 값에만 쓴다.
+    // 숫자를 읽은 소리에 맞는 조사. "+11을", "+5를"
+    const plus = (n, a, b) => "+" + n + ("2459".includes(String(n).at(-1)) ? b : a),
+      about = (i) => look(i).name + " " + kind(i) + (i.temper ? ", +" + i.temper : ""),
+      head = (i, tag, tools = "") => '<div class="gr-head"><span class="gr-pic">' + icon(i) + "</span><div><small>" + tag + "</small><b>" + i.name + "</b><span>" + about(i) + "</span></div>" + tools + "</div>",
+      note = (a, more) => (a.on === false ? "<small>강화 +" + a.at + "에 켜진다</small>" : "") + (more ? "<small>" + (a.reforged ? "바꾼 옵션, " : "") + range(a) + "</small>" : ""),
+      title = (name, more = "", list = []) => '<h4 class="gr-t">' + name + more + (list.some((a) => a.top) ? '<small class="gr-key"><u class="sc-star">★</u> 높은 값</small>' : "") + "</h4>",
+      option = (more) => (a) => '<li class="' + (a.top ? "good" : "") + (a.on === false ? " off" : "") + '"><span>' + a.name + note(a, more) + "</span><b>" + star(a) + "</b></li>",
+      own = (i) => (extra(i) ? '<p class="sc-own">' + extra(i) + "</p>" : ""),
+      // 별과 나오는 값의 뜻. heir 는 장착할 때 강화를 이어받는가다 { mine: 지금 것의 강화, item: 이 장비의 강화 }.
+      help = (heir) => '<p class="sc-legend"><u class="sc-star">★</u> 는 높게 나온 값이다. 나올 수 있는 값의 위쪽 4분의 1에 든다. 나오는 값은 품질을 빼고 적었다.' + (heir ? "<br>강화는 장착할 때 맞바꾼다. 이 장비가 " + plus(heir.mine, "이", "가") + " 되고 지금 장비는 " + plus(heir.item, "이", "가") + " 된다." : "") + "</p>",
+      heard = (heir) => (heir ? "<small>강화 " + plus(heir.mine, "을", "를") + " 이어받은 값</small>" : ""),
+      // 세 묶음
+      groups = (i, { more, heir } = {}) => {
+        const l = lines(i);
+        return (
+          title(W.line.base) + '<ul class="sc-lines gr-base"><li class="base"><span>' + l.base.name + heard(heir) + "</span><b>" + l.base.text + "</b></li></ul>" +
+          own(i) +
+            (l.mains.length ? title(W.line.mains, marks(i), l.mains.some((a) => a.top) ? l.mains : l.subs) + '<ul class="sc-lines gr-mains">' + l.mains.map(option(more)).join("") + "</ul>" : '<p class="sc-legend">주 옵션이 없는 장비다.</p>') +
+            (l.subs.length ? title(W.line.subs) + '<ul class="sc-lines gr-subs">' + l.subs.map(option(more)).join("") + "</ul>" : "")
+        );
+      },
+      detail = (more, html, right = "") => html + '<div class="gr-row"><button class="gr-more" data-do="more" aria-expanded="' + !!more + '">' + (more ? "간단히" : "자세히") + "</button>" + right + "</div>",
+      // 장착하면 위력이 어떻게 되는가. 누르면 비교를 펴고 접는다. to 가 없으면 누르지 않는 줄이다.
+      verdict = ({ now, then, gain, less, empty, open, still }) => {
+        const tag = still ? "div" : "button";
+        return "<" + tag + ' class="gr-say ' + tone(gain) + '"' + (still ? "" : ' data-do="versus" aria-expanded="' + !!open + '"') + ' data-gain="' + gain + '"><span><b>' + (empty ? "빈 칸에 장착한다" : gain > 0 ? "지금 것보다 세다" : gain < 0 ? "지금 것보다 약하다" : "지금 것과 같다") + " <em>" + arrow(gain) + "</em></b><small>위력 " + fmt(now) + " → " + fmt(then) + (less ? ", " + less : "") + "</small></span>" + (still ? "" : "<u>" + (open ? "비교 접기" : "비교") + "</u>") + "</" + tag + ">";
+      },
+      lock = (i) => '<button data-do="lock" aria-pressed="' + !!i.locked + '">' + (i.locked ? "잠김" : "잠금") + "</button>",
+      tools = (i) => '<div class="gr-tools">' + lock(i) + '<button data-do="close" aria-label="카드 닫기">닫기</button></div>',
+      panel = (i, label, body) => '<section class="sc-cmp gear lb-foot"' + color(i) + ' aria-label="' + label + '">' + body + "</section>",
+      acts = (html) => '<div class="gr-act">' + html + "</div>";
+    // 장비 하나를 크게 본다. say 는 위력 한 줄(없으면 장착 중), buttons 는 아래의 단추다.
+    const card = ({ i, tag, say, heir, more, buttons, ask, call = "" }) =>
+      panel(i, tag + " " + i.name, head(i, tag, tools(i)) + (say ? verdict(say) : call) + '<div class="sc-scroll">' + detail(more, groups(i, { more, heir }) + (more ? help(heir) : "")) + "</div>" + (ask ? '<p class="lb-ask">' + ask + "</p>" : "") + acts(buttons));
+    // 장착 중인 것(a)과 고른 것(b, 장착한 뒤의 모습)을 같은 줄에 세운다. rows 는 자세히에서 보일 캐릭터의 앞뒤다.
+    const none = '<u class="sc-no">없음</u>',
+      line = (name, a, b, d, cls = "", more = "") => '<li class="' + cls + " " + tone(d) + '"><i>' + a + "</i><span>" + name + more + "</span><b>" + b + '</b><em aria-hidden="true">' + (d > 0 ? "▲" : d < 0 ? "▼" : "") + "</em></li>";
+    function compare({ a, b, say, heir, more, rows, buttons, ask }) {
       const la = a && lines(a),
         lb = lines(b),
-        get = (rows, id) => rows.find((r) => r.id === id),
-        [ra, rb] = [get(from, "haste"), get(to, "haste")],
-        base = la ? line(lb.base.name, la.base.text, lb.base.text, lb.base.value - la.base.value, "base") : line(lb.base.name, none, lb.base.text, 1, "base"),
-        ids = [...new Set([...(la ? la.mains : []), ...lb.mains].map((l) => l.id))],
-        rows = ids.map((id) => {
-          const x = la?.mains.find((l) => l.id === id),
-            y = lb.mains.find((l) => l.id === id);
-          return line((x || y).name, x ? star(x) : none, y ? star(y) : none, (y ? y.now : 0) - (x ? x.now : 0), "", asleep(y) + (more ? "<small>" + range(y || x) + "</small>" : ""));
-        }),
-        side = (l) => "<div>" + (l?.subs.length ? (more ? subs(l) : '<button data-do="more">보조 옵션 ' + l.subs.length + " ›</button>") : "") + "</div>",
-        diff = ["dps", "tough", "total"].map((id) => {
-          const x = get(from, id),
-            y = get(to, id),
-            d = Math.round(y.value) - Math.round(x.value);
-          return '<li class="' + id + " " + tone(d) + '"' + (id === "total" ? ' data-gain="' + d + '"' : "") + "><span>" + y.name + "</span><i>" + x.text + "</i><u>→</u><b>" + y.text + "</b><em>" + arrow(d) + "</em></li>";
-        });
-      return (
-        '<section class="sc-cmp lb-foot" aria-label="낀 것과 고른 것 비교"><div class="sc-top"><button data-do="more" aria-pressed="' + !!more + '">' + (more ? "간단히 보기" : "자세히 보기") + "</button>" + (next ? '<button data-do="open" data-id="' + next + '">다음 ›</button>' : "") + '<button data-do="close" aria-label="비교 닫기">닫기</button></div>' +
-        '<div class="sc-scroll"><div class="sc-pair">' + head(a, "낀 것") + head(b, "고른 것", "new") + '</div><ul class="sc-lines">' + base + (b.slot === "weapon" && ra.text !== rb.text ? line("1초에 치는 횟수", ra.text.replace("초당 ", ""), rb.text.replace("초당 ", ""), rb.value - ra.value) : "") + rows.join("") + "</ul>" +
-        '<div class="sc-subs">' + side(la) + side(lb) + "</div>" + own(a) + own(b) + (more ? legend + '<p class="sc-form">' + formula(get(to, "total")) + "</p>" : "") + "</div>" +
-        (ask ? '<p class="lb-ask">' + ask + "</p>" : "") + '<div class="sc-act"><ul class="sc-diff">' + diff.join("") + "</ul>" + buttons.main + '</div><div class="sc-more">' + buttons.rest + "</div></section>"
-      );
+        // 둘 다 있는 것, 새로 생기는 것, 없어지는 것의 차례다.
+        side = (key) => {
+          const x = la?.[key] || [],
+            y = lb[key],
+            has = (list, id) => list.find((l) => l.id === id),
+            ids = [...y.filter((l) => has(x, l.id)), ...y.filter((l) => !has(x, l.id)), ...x.filter((l) => !has(y, l.id))].map((l) => l.id);
+          return ids.map((id) => {
+            const [p, q] = [has(x, id), has(y, id)];
+            // 적힌 글이 같으면 같은 값이다.
+            return line(W.short[id] || (q || p).name, p ? star(p) : none, q ? star(q) : none, p?.text === q?.text ? 0 : (q ? q.now : 0) - (p ? p.now : 0), key === "subs" ? "sub" : "", note(q || p));
+          }).join("");
+        },
+        // 원소와 전설의 힘은 누구의 것인지 적는다. 둘이 같으면 한 번만 적는다.
+        whose = [a && extra(a), extra(b)],
+        powers = !a || whose[0] === whose[1] ? own(b) : ["장착 중", "고른 것"].map((who, k) => '<p class="sc-own"><small>' + who + "</small> " + (whose[k] || (b.slot === "weapon" ? "원소 없음" : "전설의 힘 없음")) + "</p>").join(""),
+        group = (name, html, more = "") => (html ? title(name, more) + '<ul class="sc-lines">' + html + "</ul>" : ""),
+        half = (i, tag, cls) => (i ? '<div class="' + cls + '"' + color(i) + '><span class="gr-pic">' + icon(i) + "</span><small>" + tag + "</small><b>" + i.name + "</b><span>" + about(i) + "</span></div>" : '<div class="none"><small>' + tag + "</small><span>빈 칸</span></div>");
+      return panel(b, "장착 중인 것과 고른 것 비교",
+        '<div class="gr-pair">' + half(a, "장착 중", "") + half(b, "고른 것", "new") + "</div>" + verdict({ ...say, open: true }) +
+        '<div class="sc-scroll">' + detail(more, group(W.line.base, line(lb.base.name, la ? la.base.text : none, lb.base.text, la?.base.text === lb.base.text ? 0 : lb.base.value - (la ? la.base.value : 0), "base"), heard(heir)) + powers + group(W.line.mains, side("mains")) + group(W.line.subs, side("subs")) +
+          (more ? group("장착하면 바뀌는 캐릭터", rows.map((r) => line(r.name, r.from, r.to, r.d)).join("")) + help(heir) : ""), '<div class="gr-tools">' + lock(b) + "</div>") + "</div>" +
+        (ask ? '<p class="lb-ask">' + ask + "</p>" : "") + acts(buttons));
     }
-    const mainRows = (l) => l.mains.map((a) => '<li class="' + (a.on === false ? "off" : "") + '"><span>' + a.name + "<small>" + (a.on === false ? "+" + a.at + "에 깨어난다" : (a.reforged ? "바꾼 옵션, " : "") + range(a)) + "</small></span><b>" + star(a) + "</b></li>").join("");
-    // 낀 장비 하나의 카드
-    function card({ i, buttons }) {
-      const l = lines(i);
-      return (
-        '<section class="sc-cmp lb-foot" aria-label="낀 장비"><div class="sc-top"><b>지금 낀 것</b><button data-do="close" aria-label="카드 닫기">닫기</button></div>' +
-        '<div class="sc-scroll">' + head(i, W.slot[i.slot]) + '<ul class="sc-lines one"><li class="base"><span>' + l.base.name + "</span><b>" + l.base.text + "</b></li>" + mainRows(l) + "</ul>" +
-        (l.subs.length ? '<p class="sc-sub">보조 옵션</p><div class="sc-subs left"><div>' + subs(l) + "</div></div>" : "") + own(i) + (i.mains.length ? legend : '<p class="sc-legend">주 옵션이 없는 장비다.</p>') + "</div>" + buttons + "</section>"
-      );
-    }
+    // 정리 화면에서 얻은 장비 하나를 본다.
+    const peek = ({ i, tag, say, heir, more, buttons }) => panel(i, tag + " " + i.name, head(i, tag, '<div class="gr-tools"><button data-peek="close" aria-label="카드 닫기">닫기</button></div>') + (say ? verdict({ ...say, still: true }) : "") + '<div class="sc-scroll">' + groups(i, { more, heir }) + "</div>" + acts(buttons));
 
     // ---------- 대장간 ----------
     // d: { shards, slot, worn, i, power, mode, locked: 다시 벼리기가 닫힌 까닭, body, foot }
@@ -18835,7 +18990,7 @@ root.Forge=Forge;
       return (
         bar("대장간", "쇳조각 " + fmt(d.shards)) + '<nav class="sc-tabs">' + tab("temper", "강화") + tab("reforge", "옵션 바꾸기" + (d.locked ? "<small>" + d.locked + "</small>" : "")) + "</nav>" +
         '<div class="sc-four">' + GEAR_SLOTS.map((k) => slot(k, d.worn[k], { act: "seat", on: k === d.slot })).join("") + "</div>" +
-        (d.i ? '<div class="sc-item"' + color(d.i) + ">" + icon(d.i) + "<div><b>" + d.i.name + "</b><small>" + look(d.i).name + " " + kind(d.i) + ", " + lines(d.i).base.name + " " + lines(d.i).base.text + "</small>" + marks(d.i) + "</div><span>위력<b data-power>" + fmt(d.power) + "</b></span></div>" : "") +
+        (d.i ? '<div class="sc-item gear"' + color(d.i) + ">" + head(d.i, "장착 중", '<span class="gr-power">위력<b data-power>' + fmt(d.power) + "</b></span>") + (d.info ? '<div class="sc-scroll">' + groups(d.i) + "</div>" : "") + '<button class="gr-brief" data-do="info" aria-expanded="' + !!d.info + '">' + (d.info ? "<u>옵션 접기</u>" : "<span><small>" + W.line.base + "</small>" + lines(d.i).base.name + " <b>" + lines(d.i).base.text + "</b></span>" + marks(d.i) + "<u>옵션 보기</u>") + "</button></div>" : "") +
         '<div class="lb-body">' + d.body + "</div>" + (d.foot ? '<div class="lb-foot">' + d.foot + "</div>" : "")
       );
     }
@@ -18874,7 +19029,7 @@ root.Forge=Forge;
     }
     // 막 바뀐 것을 말하는 판. 위력은 tick 이 세어 올린다. 누르는 것을 막지 않는다.
     const news = ({ title, shown, gain, note }) => (title ? "<span>" + title + "</span>" : "") + (gain ? '<strong class="' + tone(gain) + '">위력 <b data-power>' + fmt(shown) + "</b> <em>" + arrow(gain) + "</em></strong>" : "") + (note ? "<small>" + note + "</small>" : "");
-    return { rows, lobby, character, bag, grid, compare, card, forge, temper, reforge, news, josa };
+    return { rows, lobby, character, bag, grid, compare, card, peek, forge, temper, reforge, news, josa };
   }
   root.SoeScreens = { create, josa, SLOTS: GEAR_SLOTS, embers, guide };
 })(window);
@@ -18946,6 +19101,7 @@ root.Forge=Forge;
       lines: C.lines,
       // 전설의 힘과 원소의 한 줄
       extra: (i) => [i.unique && "전설의 힘: " + C.UNIQUES.find((u) => u.id === i.unique).desc, C.El.KINDS[C.El.of(i)]?.line].filter(Boolean).join("<br>"),
+      most: { crit: C.HARD.stat.crit.most, guard: C.HARD.stat.most.guard, find: C.HARD.stat.most.find, scrap: C.HARD.stat.most.scrap },
     });
     function say(text, undo = false, long = undo) {
       const t = $(".lb-toast");
@@ -18962,7 +19118,7 @@ root.Forge=Forge;
       plain = (html) => html.replace(/<[^>]*>/g, "");
     const TEXT = window.SoeWorld.TEXT;
     const deed = (o) => {
-      return (named(o.item) || (o.how === "equip" ? "새 " : "") + NAME[o.item.slot]) + " " + (o.how === "equip" ? "끼기" : "+" + (o.item.temper + 1));
+      return (named(o.item) || (o.how === "equip" ? "새 " : "") + NAME[o.item.slot]) + " " + (o.how === "equip" ? "장착" : "+" + (o.item.temper + 1));
     };
     const cost = (n) => (n ? "쇳조각 " + n : "무료");
     const odds = M.odds;
@@ -19022,7 +19178,7 @@ root.Forge=Forge;
       const s = S(),
         has = (i) => weak && C.El.of(i) === weak,
         r = !has(C.equipped(s)) && M.bag(s).filter((r) => has(r.item)).sort((a, b) => b.total - a.total)[0];
-      return { text: [strong && K[strong].name + "에 강함", weak && K[weak].name + "에 약함"].filter(Boolean).join(", "), id: r && r.item.id, name: r && V.josa(K[weak].name + " " + C.WEAPONS[r.item.weapon].name, "으로", "로") + " 바꿔 끼기" };
+      return { text: [strong && K[strong].name + "에 강함", weak && K[weak].name + "에 약함"].filter(Boolean).join(", "), id: r && r.item.id, name: r && V.josa(K[weak].name + " " + C.WEAPONS[r.item.weapon].name, "으로", "로") + " 교체" };
     }
     function drawNews() {
       news.hidden = !change;
@@ -19079,7 +19235,12 @@ root.Forge=Forge;
       Guide.learn(S(), id);
       save();
     }
-    const changed = (was) => M.diff({ ...S(), ...was }, S()).filter((r) => r.up !== null);
+    const changed = (was) => M.diff({ ...S(), ...was }, S()).filter((r) => r.up !== null),
+      // 강화 앞뒤의 줄. 맨 앞은 장비의 기본 옵션이다. 위의 카드에 적힌 숫자와 같다. 캐릭터에 다 더한 값으로 적으면 같은 말에 두 숫자가 선다.
+      raised = (a, b, rows) => {
+        const [x, y] = [a, b].map((i) => C.lines(i).base);
+        return (x.text === y.text ? [] : [{ name: x.name, from: x.text, to: y.text, up: y.value > x.value }]).concat(rows.filter((r) => r.name !== x.name));
+      };
     function bagCount() {
       const n = M.placed(S(), "bag").length;
       return (n >= GEAR.bag ? '<i class="lb-full">' + n + "/" + GEAR.bag + "</i>" : n + "/" + GEAR.bag);
@@ -19169,8 +19330,9 @@ root.Forge=Forge;
         save();
       }
       // 견주던 판을 먼저 닫는다. 정리 화면에서 바로 왔으면 로비로 간다.
-      if (sheet?.type === "bag" && sheet.id && !sheet.lead) {
-        sheet.id = sheet.ask = null;
+      // 내 캐릭터의 칸에서 왔으면(direct) 가방을 거치지 않고 캐릭터로 돌아간다.
+      if (sheet?.type === "bag" && sheet.id && !sheet.lead && !sheet.direct) {
+        sheet.id = sheet.ask = sheet.swap = null;
         return render();
       }
       if (sheet?.type === "bag") seen(M.news(S()).map((i) => i.id));
@@ -19195,12 +19357,23 @@ root.Forge=Forge;
       panel.innerHTML = '<div class="lb-card" role="dialog" aria-label="' + plain(title) + '"><div class="lb-head"><h2>' + title + "</h2>" + extra + (shut ? '<button data-do="close">닫기</button>' : "") + '</div><div class="lb-body">' + body + "</div>" + (foot ? '<div class="lb-foot">' + foot + "</div>" : "") + "</div>";
       panel.querySelector(".lb-body").scrollTop = old;
     }
+    let seenId = null; // 마지막에 그린 장비
     // 화면을 다 쓰는 판. 밀어 둔 자리를 지킨다.
     function full(html, cls = "") {
       // 다시 그릴 때는 올라오는 움직임을 잇지 않는다. 누를 때마다 화면이 흐려졌다 돌아오던 까닭이다.
-      const old = panel.querySelector(".lb-body")?.scrollTop || 0;
+      const old = panel.querySelector(".lb-body")?.scrollTop || 0,
+        held = panel.querySelector(".sc-scroll")?.scrollTop || 0,
+        same = seenId === sheet.id;
+      seenId = sheet.id;
       panel.innerHTML = '<div class="lb-card sc-page' + (cls && " " + cls) + '" role="dialog">' + html + "</div>";
       panel.querySelector(".lb-body").scrollTop = old;
+      // 옵션이 아래로 더 있으면 끝을 흐린다. 같은 장비를 다시 그릴 때는 민 자리를 지킨다.
+      const long = panel.querySelector(".sc-scroll"),
+        fade = () => long.classList.toggle("long", long.scrollHeight - long.scrollTop - long.clientHeight > 8);
+      if (!long) return;
+      if (same) long.scrollTop = held;
+      long.onscroll = fade;
+      fade();
     }
     function drawSheet() {
       ({ forge: forgeSheet, bag: bagSheet, tidy: tidySheet, power: powerSheet, skills: skillSheet, old: oldSheet, after: afterSheet })[sheet.type]();
@@ -19217,18 +19390,20 @@ root.Forge=Forge;
         only = stash ? null : sheet.only,
         inside = all.filter((r) => M.at(r.item) === "bag").sort((a, b) => Math.max(0, b.gain) - Math.max(0, a.gain)),
         over = all.filter((r) => M.at(r.item) === "over"),
-        shown = only ? inside.filter((r) => TAB(r.item.slot) === only) : inside,
+        shown = sheet.swap ? inside.filter((r) => r.item.slot === sheet.swap) : only ? inside.filter((r) => TAB(r.item.slot) === only) : inside,
         fresh = M.news(s),
         j = M.junk(s, all),
         melted = M.lastMelt(s),
         back = melted && C.meltBack(s, melted.value),
         leave = s.pendingFloor == null ? M.parting(s, all) : [],
         i = sheet.id && M.find(s, sheet.id),
-        // 칸의 숫자는 꼈을 때의 값이다. 강화가 따라오기 때문이다.
+        // 칸의 숫자는 장착했을 때의 값이다. 강화가 따라오기 때문이다.
         show = (r) => ({ ...r, shown: M.find(r.state, r.item.id) }),
         grid = (rows, act, pad) => draw.grid(rows.map(show), (r) => ({ act, fresh: fresh.includes(r.item), sel: r.item.id === sheet.id }), pad);
       if (!i) sheet.id = null;
-      const body =
+      // 장비 하나를 보는 동안 격자는 한 줄로 선다. 옆의 것을 바로 누른다.
+      const near = i && (M.at(i) === "stash" ? kept.map((v) => M.offer(s, v)) : M.worn(s, i) ? inside.filter((r) => r.item.slot === i.slot) : M.at(i) === "over" ? over : shown);
+      const body = i ? (near.length ? grid(near, "open", 0) : "") :
         (melted && !stash ? button("undo", "분해 " + melted.items.length + "개 취소", "쇳조각 -" + back + ", 다음 맵을 시작하기 전까지", "lb-undo", back > s.shards ? "쇳조각이 " + (back - s.shards) + "개 모자란다." : "") : "") +
         (stash
           ? '<p class="lb-note">누르면 가방으로 간다. 길게 누르면 장비를 본다.</p>' + grid(kept.map((v) => M.offer(s, v)), "move", Math.min(GEAR.stash, Math.max(10, Math.ceil((kept.length + 1) / 5) * 5))) + "<h3>가방</h3>" + grid(inside, "move", 0)
@@ -19239,7 +19414,7 @@ root.Forge=Forge;
               : '<p class="lb-empty">이 칸의 장비는 가방에 없다.</p>') +
         // 넘친 짐은 한 줄로 접는다. 누르면 펼친다.
         (over.length
-          ? '<button class="lb-over" data-do="over" aria-expanded="' + !!sheet.over + '"><b>넘친 짐 ' + over.length + "개 " + (sheet.over ? "접기" : "펼치기") + "</b><small>" + (leave.length ? "다음 던전에 " + parting(leave) : "가방에 자리가 나면 저절로 들어온다") + "</small></button>" + (sheet.over ? '<p class="lb-note">' + (leave.length ? "남길 것은 잠근다. 분해되어도 돌아와서 취소할 수 있다." : "사라지지 않는다.") + "</p>" + grid(over, "open") : "")
+          ? '<button class="lb-over" data-do="over" aria-expanded="' + !!sheet.over + '"><b>넘친 장비 ' + over.length + "개 " + (sheet.over ? "접기" : "펼치기") + "</b><small>" + (leave.length ? "다음 던전에 " + parting(leave) : "가방에 자리가 나면 저절로 들어온다") + "</small></button>" + (sheet.over ? '<p class="lb-note">' + (leave.length ? "남길 것은 잠근다. 분해되어도 돌아와서 취소할 수 있다." : "사라지지 않는다.") + "</p>" + grid(over, "open") : "")
           : "");
       full(
         draw.bag({
@@ -19247,57 +19422,71 @@ root.Forge=Forge;
           back: sheet.back ? "뒤로" : "로비로",
           worn: wornAll(),
           sel: sheet.id,
-          head: C.sheet(s).slice(0, 3),
+          head: C.sheet(s),
           tabs: TABS.map(([id, name]) => ({ act: "only", id, name: name + " " + (id === "all" ? inside.length : inside.filter((r) => TAB(r.item.slot) === id).length), on: !stash && (only || "all") === id })).concat(open.stash ? { act: "only", id: "stash", name: "창고 " + kept.length, on: stash } : []),
           body,
-          open: !i ? "" : M.worn(s, i) ? cardHtml(i, all) : compareHtml(i, inside),
-          foot: inside.length ? '<div class="lb-foot sc-hint"><p><b class="up">▲</b> 는 끼면 오르는 위력이다. 불씨는 붙은 주 옵션의 수다.</p>' + (j.items.length + j.rares.length ? button("tidy", "약한 것 모두 분해", j.items.length ? "분해될 것 " + j.items.length + "개 먼저 보기" : "분해할 것 고르기") : "") + "</div>" : "",
+          open: !i ? "" : M.worn(s, i) ? cardHtml(i, all) : pickHtml(i),
+          foot: inside.length ? '<div class="lb-foot sc-hint"><p>' + (all.some((r) => r.gain > 0) ? '<b class="up">▲</b> 는 장착하면 오르는 위력이다.' : "지금 장착한 것이 가장 세다.") + " 불꽃은 주 옵션의 수다.</p>" + (j.items.length + j.rares.length ? button("tidy", "약한 것 모두 분해", j.items.length ? "분해될 것 " + j.items.length + "개 먼저 보기" : "분해할 것 고르기") : "") + "</div>" : "",
         }),
-        i ? "open" : "",
+        i ? "open" + (sheet.versus && !M.worn(s, i) ? " versus" : "") : "",
       );
-      panel.querySelector(".lb-cell.sel")?.scrollIntoView({ block: "nearest" });
+      const strip = panel.querySelector(".open .lb-grid"),
+        on = strip?.querySelector(".sel");
+      if (on) strip.scrollLeft = on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2;
       kick();
     }
+    // 장착 중인 장비의 카드
     function cardHtml(i, rows) {
       const up = best(rows, i.slot),
+        any = rows.some((r) => r.item.slot === i.slot && M.at(r.item) === "bag"),
         away = M.placed(S(), "over").length || M.placed(S(), "bag").length >= GEAR.bag;
       return draw.card({
         i,
+        tag: "장착 중",
+        more: sheet.more,
+        call: up ? '<p class="gr-say up"><span><b>가방에 더 좋은 것이 있다 <em>▲' + fmt(up.gain) + "</em></b></span></p>" : "",
         buttons:
-          '<div class="sc-stack">' + (up ? '<button class="sc-iron call" data-do="open" data-id="' + up.item.id + '"><b>가방에 더 좋은 것이 있다</b> <em class="up">▲' + fmt(up.gain) + "</em></button>" : "") + '</div><div class="sc-more"><button data-do="smith" data-slot="' + i.slot + '"><b>대장간에서 강화</b></button>' + (i.slot === "weapon" ? "" : button("off", "빼기", "", "", away ? "가방이 찼다. " + GEAR.bag + "/" + GEAR.bag + ". 하나를 분해하거나 창고에 넣으면 뺄 수 있다." : "")) + locker(i) + "</div>",
+          (i.slot === "weapon" ? "" : button("off", "해제", "", "", away ? "가방이 찼다. " + GEAR.bag + "/" + GEAR.bag + ". 하나를 분해하거나 창고에 넣으면 해제할 수 있다." : "")) +
+          '<button data-do="smith" data-slot="' + i.slot + '"><b>강화</b></button>' + button("swap", "교체", "", "wide" + (up ? " call" : ""), any ? "" : "가방에 이 칸의 장비가 없다.", 'data-slot="' + i.slot + '"'),
       });
     }
-    const locker = (i) => '<button data-do="lock" aria-pressed="' + i.locked + '"><b>' + (i.locked ? "잠금 풀기" : "잠그기") + "</b></button>";
-    function compareHtml(i, rows) {
+    // 장착했을 때의 모습과 위력 한 줄. 정리 화면의 카드도 이것을 쓴다.
+    function dressing(i) {
       const s = S(),
-        stash = M.at(i) === "stash",
-        // 끼었을 때의 모습이다. 끼기를 누르면 이대로 된다.
+        mine = C.equipped(s, i.slot),
         see = M.dress(s, i),
+        b = M.find(see.state, i.id),
         [from, to] = [C.sheet(s), C.sheet(see.state)],
-        gain = Math.round(see.total) - Math.round(see.total - see.gain),
-        value = (list, id) => list.find((r) => r.id === id),
-        less = gain > 0 && ["dps", "tough"].map((id) => [value(from, id), value(to, id)]).find(([a, b]) => Math.round(b.value) < Math.round(a.value)),
-        list = rows.filter((r) => !sheet.only || TAB(r.item.slot) === sheet.only).map((r) => r.item.id),
-        next = list[(list.indexOf(i.id) + 1) % list.length],
-        full = M.placed(s, "stash").length >= GEAR.stash,
-        verdict = M.bag(s).find((r) => r.item.id === i.id)?.verdict;
-      return draw.compare({
-        a: C.equipped(s, i.slot),
-        b: M.find(see.state, i.id),
+        gain = Math.round(see.gain),
+        less = gain > 0 && ["power", "armor", "vigor"].filter((id) => Math.round(to.find((r) => r.id === id).value) < Math.round(from.find((r) => r.id === id).value)).map((id) => C.WORDS[id]);
+      return {
+        b,
         from,
         to,
-        more: sheet.more,
-        next: next !== i.id && next,
-        ask: sheet.ask && (i.grade === 2 ? look(i).name + "다. " : "") + (gain > 0 || verdict === "up" ? "지금 것보다 좋다. " : "") + "분해할까?",
-        buttons: {
-          main: button("equip", gain < 0 ? "그래도 끼기" : "끼기", gain > 0 ? "더 세진다" + (less ? "<br>" + V.josa(less[0].name, "은", "는") + " 준다" : "") : gain < 0 ? "약해진다" : "위력은 같다", "sc-put " + (gain > 0 ? "hot" : gain < 0 ? "dull" : "")),
-          rest: sheet.ask
-            ? button("no", "그만두기") + button("melt", "분해", "", "", "", 'data-sure="1"')
-            : stash
+        // 강화를 맞바꿀 때만 있다.
+        heir: mine && b.temper !== i.temper ? { mine: mine.temper, item: i.temper } : null,
+        say: { now: M.total(s), then: see.total, gain, empty: !mine, less: less.length ? V.josa(less.join(", "), "은", "는") + " 준다" : "" },
+      };
+    }
+    // 고른 장비. 하나만 크게 보다가 위력 한 줄을 누르면 비교로 펼친다. 교체로 왔으면 처음부터 비교다.
+    function pickHtml(i) {
+      const s = S(),
+        stash = M.at(i) === "stash",
+        { b, from, to, heir, say } = dressing(i),
+        full = M.placed(s, "stash").length >= GEAR.stash,
+        ask = sheet.ask && (i.grade === 2 ? look(i).name + "다. " : "") + (say.gain > 0 || M.bag(s).find((r) => r.item.id === i.id)?.verdict === "up" ? "지금 것보다 좋다. " : "") + "분해할까?",
+        put = button("equip", "장착", "", "wide sc-put" + (say.gain > 0 ? " hot" : say.gain < 0 ? " dull" : "")),
+        buttons = sheet.ask
+          ? button("no", "그만두기", "", "wide") + button("melt", "분해", "", "", "", 'data-sure="1"')
+          : (stash
               ? button("move", "가방으로")
-              : button("melt", "분해 +" + C.meltGain(s, [i]), "", "", i.grade === 3 ? "전설은 분해하지 않는다." : i.set ? "세트는 분해하지 않는다." : i.locked ? "잠근 장비다. 잠금을 풀면 분해할 수 있다." : "") + locker(i) + (M.open(s).stash ? button("move", "창고로", "", "", full ? "창고가 찼다. " + GEAR.stash + "/" + GEAR.stash : "") : ""),
-        },
-      });
+              : button("melt", "분해", "쇳조각 +" + C.meltGain(s, [i]), "", i.grade === 3 ? "전설은 분해하지 않는다." : i.set ? "세트는 분해하지 않는다." : i.locked ? "잠근 장비다. 잠금을 풀면 분해할 수 있다." : "") + (M.open(s).stash ? button("move", "창고로", "", "", full ? "창고가 찼다. " + GEAR.stash + "/" + GEAR.stash : "") : "")) + put,
+        base = { say, heir, more: sheet.more, buttons };
+      if (!sheet.versus) return draw.card({ ...base, i: b, ask, tag: stash ? "창고" : M.at(i) === "over" ? "넘친 장비" : "가방" });
+      const get = (list, id) => list.find((r) => r.id === id),
+        // 위력이 왜 바뀌는지 먼저 말한다. 초당 피해와 생존력이 맨 앞이다. 자세히에서만 보인다.
+        rows = [get(to, "dps"), get(to, "tough"), ...to.filter((r) => ["attack", "guard"].includes(r.group))].filter((r) => r.text !== get(from, r.id)?.text).map((r) => ({ name: C.Words.ko.short[r.id] || r.name, from: r.id === "power" ? fmt(get(from, r.id).value) : (get(from, r.id)?.text ?? "없음"), to: r.id === "power" ? fmt(r.value) : r.text, d: ((r.value ?? 0) - (get(from, r.id)?.value ?? 0)) * (r.id === "taken" ? -1 : 1) }));
+      return draw.compare({ ...base, a: C.equipped(s, i.slot), b, rows, ask });
     }
     // ---------- 대장간 ----------
     // 막대의 가운데에서 이만큼 안이면 잘 침, 보통이다. 막대의 너비에 곱한다. 시험 전 가설이다.
@@ -19308,8 +19497,8 @@ root.Forge=Forge;
       if (wait) Object.assign(sheet, { mode: "reforge", slot: wait.slot });
       const i = wait || C.equipped(s, sheet.slot),
         shut = C.reforge.open(s) ? "" : "맵 " + C.HARD.reforge.open + "을 깨면 열린다",
-        [body, foot] = !i ? ['<p class="lb-empty">이 칸은 비어 있다. 가방에서 장비를 낀다.</p>', ""] : sheet.mode === "reforge" ? reforgeParts(i, shut) : temperParts(i);
-      full(draw.forge({ shards: s.shards, slot: sheet.slot, worn: wornAll(), i, power: rise ? shown : M.total(s), mode: sheet.mode, locked: shut, body, foot }), "sc-forge");
+        [body, foot] = !i ? ['<p class="lb-empty">이 칸은 비어 있다. 가방에서 장비를 장착한다.</p>', ""] : sheet.mode === "reforge" ? reforgeParts(i, shut) : temperParts(i);
+      full(draw.forge({ shards: s.shards, slot: sheet.slot, worn: wornAll(), i, power: rise ? shown : M.total(s), mode: sheet.mode, info: sheet.info, locked: shut, body, foot }), "sc-forge");
       // 막대의 표시. 움직임을 줄인 화면에서도 움직인다. 멈추면 칠 수 없다.
       const mark = panel.querySelector(".sc-bar2 b");
       if (mark && !panel.querySelector("[data-do=smite][disabled]")) {
@@ -19329,7 +19518,7 @@ root.Forge=Forge;
           from: i.temper,
           to: next && next.kind === "temper" ? next.temperTo : null,
           gain: next ? Math.round(o.gain) : 0,
-          rows: next ? M.diff(s, o.state).filter((r) => r.up !== null) : [],
+          rows: next ? raised(i, M.find(o.state, i.id), M.diff(s, o.state).filter((r) => r.up !== null)) : [],
           notes: [
             !next && "최대 강화다.",
             next && odds(next),
@@ -19346,7 +19535,7 @@ root.Forge=Forge;
         v = C.reforge.view(s, i),
         ch = s.reforge && C.reforge.choices(s),
         line = ch ? s.reforge.line : (i.reforged ?? sheet.line);
-      if (shut) return ['<p class="lb-empty">' + shut + ".<br>낀 장비의 주 옵션 하나를 바꾼다.</p>", ""];
+      if (shut) return ['<p class="lb-empty">' + shut + ".<br>장착 중인 장비의 주 옵션 하나를 바꾼다.</p>", ""];
       if (!v.can) return ['<p class="lb-empty">' + i.name + "에는 주 옵션이 없다.<br>주 옵션이 있는 장비만 바꿀 수 있다.</p>", ""];
       const name = line != null && C.WORDS[i.mains[line].id];
       return [
@@ -19372,7 +19561,7 @@ root.Forge=Forge;
       const items = M.asking(S());
       frame(
         "약한 것 " + items.length + "개를 분해할까",
-        '<p class="lb-note">지금 낀 것보다 약한 일반과 마법이다. 희귀 장비부터는 그대로 남는다.</p>' + kinds(items) + '<p class="lb-note">다음 맵을 시작하기 전까지 가방에서 취소할 수 있다.</p>',
+        '<p class="lb-note">지금 것보다 약한 일반과 마법이다. 희귀 장비부터는 그대로 남는다.</p>' + kinds(items) + '<p class="lb-note">다음 맵을 시작하기 전까지 가방에서 취소할 수 있다.</p>',
         button("close", "그대로 둔다") + button("meltold", items.length + "개 분해", "쇳조각 +" + C.meltGain(S(), items), "hot"),
       );
     }
@@ -19397,7 +19586,7 @@ root.Forge=Forge;
     function powerSheet() {
       const s = S(),
         rows = M.bag(s);
-      full(draw.character({ level: s.level, rows: C.sheet(s), tip: sheet.tip, worn: wornAll(), ups: Object.fromEntries(V.SLOTS.map((k) => [k, best(rows, k)?.gain])), better: better(rows), skills: K && M.open(s).skills ? skillRow() : "" }));
+      full(draw.character({ level: s.level, rows: C.sheet(s), tip: sheet.tip, more: sheet.more, worn: wornAll(), ups: Object.fromEntries(V.SLOTS.map((k) => [k, best(rows, k)?.gain])), better: better(rows), skills: K && M.open(s).skills ? skillRow() : "" }));
       kick();
     }
     // 망치질이 끝난 뒤. 더 낄 것이 없으면 금색은 로비로 가는 길이다. 쇳조각이 많아도 여기서 쉰다.
@@ -19582,7 +19771,7 @@ root.Forge=Forge;
           // 가방과 대장간에서 쳤으면 그 화면에 남는다. 정리 화면에서 왔거나 다시 연 것이면 다음 할 일을 말하는 판이 뜬다.
           const stay = sheet && !sheet.lead && ["bag", "forge"].includes(sheet.type);
           if (stay) sheet = sheet.type === "bag" ? { ...sheet, id: on ? null : id } : sheet;
-          else sheet = { type: "after", title: title.replace(/\.$/, ""), note: success ? opened(attempt.plan) : fail, gain: M.total(s) - from, rows: success ? changed(was) : [] };
+          else sheet = { type: "after", title: title.replace(/\.$/, ""), note: success ? opened(attempt.plan) : fail, gain: M.total(s) - from, rows: !success ? [] : on ? raised(was.inventory.find((v) => v.id === id) || item, item, changed(was)) : changed(was) };
           panel.hidden = false;
           panel.classList.toggle("clear", !stay);
           root.classList.add("lb-open");
@@ -19590,7 +19779,7 @@ root.Forge=Forge;
         },
       });
     }
-    // 끼거나 바꿔 낀다. 인벤토리에서 왔으면 거기로 돌아가 두 장비가 자리를 바꾼다. at 은 고른 장비가 있던 자리다.
+    // 장착한다. 인벤토리에서 왔으면 거기로 돌아가 두 장비가 자리를 바꾼다. at 은 고른 장비가 있던 자리다.
     function wear(id, at = sheet?.at) {
       const from = M.total(S()),
         was = outfit(),
@@ -19600,14 +19789,16 @@ root.Forge=Forge;
       save();
       const lead = sheet?.lead,
         bag = sheet?.type === "bag" && !lead;
-      if (bag) sheet.id = sheet.ask = null;
+      const direct = bag && sheet.direct;
+      if (direct) sheet = sheet.back;
+      else if (bag) sheet.id = sheet.ask = sheet.swap = null;
       else if (sheet) close();
-      grow(from, V.josa(M.find(S(), id).name, "을", "를") + " 꼈다.", toGo());
+      grow(from, V.josa(M.find(S(), id).name, "을", "를") + " 장착했다.", toGo());
       sound("clang");
       // 정리 화면에서 왔으면 다음에 낄 것도 이어서 연다. 더 없으면 로비다.
       const next = lead && M.recommend(S());
       if (next?.type === "equip") openSheet({ type: "bag", id: next.item.id, lead: true });
-      if (!bag) return;
+      if (!bag || direct) return;
       fly(id, at, spot(id));
       if (old) fly(old.id, spot(id), spot(old.id));
     }
@@ -19618,10 +19809,13 @@ root.Forge=Forge;
       if (!M.takeOff(S(), slot)) return;
       reclothe(was, slot);
       save();
-      Object.assign(sheet, { only: null, tab: null, id: null });
-      grow(from, V.josa(i.name, "을", "를") + " 뺐다.");
+      const direct = sheet.direct,
+        seat = panel.querySelector(".lb-slot[data-slot=" + slot + "]")?.getBoundingClientRect();
+      if (direct) sheet = sheet.back;
+      else Object.assign(sheet, { only: null, tab: null, id: null });
+      grow(from, V.josa(i.name, "을", "를") + " 해제했다.");
       sound("clang");
-      fly(i.id, panel.querySelector(".lb-slot[data-slot=" + slot + "]"), spot(i.id));
+      if (!direct) fly(i.id, seat, spot(i.id));
     }
     // 인벤토리에서 그 장비가 보이는 칸
     const spot = (id) => panel.querySelector('.lb-doll [data-id="' + id + '"], .lb-cell[data-id="' + id + '"]');
@@ -19667,23 +19861,44 @@ root.Forge=Forge;
       power: () => openSheet({ type: "power" }),
       tip: (b) => {
         sheet.tip = sheet.tip === b.dataset.id ? null : b.dataset.id;
+        sheet.more = false;
         drawSheet();
+        panel.querySelector(".lb-body .on")?.scrollIntoView({ block: "nearest" });
       },
-      // 내 캐릭터에서 누른 칸은 가방을 연다. 더 좋은 것이 있으면 바로 견준다. 가방에서는 낀 것의 카드다.
+      // 누른 칸은 장착 중인 장비의 카드다. 내 캐릭터에서 빈 칸을 누르면 그 칸의 장비를 고른다.
       slot: (b) => {
         const slot = b.dataset.slot,
           worn = C.equipped(S(), slot)?.id;
         if (sheet.type === "bag") {
           sheet.id = sheet.id === worn ? null : worn;
-          sheet.ask = null;
+          sheet.ask = sheet.swap = null;
           if (!worn) {
             sheet.only = TAB(slot);
             sheet.tab = null;
           }
           return render();
         }
-        openSheet({ type: "bag", back: sheet, only: TAB(slot), id: best(M.bag(S()), slot)?.item.id || worn });
-        if (sheet.id) seen([sheet.id]);
+        const back = sheet;
+        openSheet({ type: "bag", back, direct: true, only: TAB(slot), id: worn });
+        if (!worn) acts.swap(b);
+      },
+      // 교체. 그 칸의 장비가 줄을 서고 가장 좋은 것과 바로 견준다.
+      swap: (b) => {
+        const slot = b.dataset.slot,
+          rows = M.bag(S()).filter((r) => r.item.slot === slot && M.at(r.item) === "bag"),
+          pick = best(rows, slot) || rows[0];
+        if (!pick) return Object.assign(sheet, { direct: false }), drawSheet();
+        Object.assign(sheet, { swap: slot, versus: true, id: pick.item.id, ask: null, at: null });
+        seen([sheet.id]);
+        render();
+      },
+      versus: () => {
+        sheet.versus = !sheet.versus;
+        drawSheet();
+      },
+      info: () => {
+        sheet.info = !sheet.info;
+        drawSheet();
       },
       open: (b) => {
         const from = trying(),
@@ -19705,7 +19920,7 @@ root.Forge=Forge;
           s.lobby = { ...s.lobby, bag: true };
           save();
         }
-        openSheet({ type: "bag", ...(sheet?.type === "power" ? { back: sheet } : {}) });
+        openSheet({ type: "bag", back: sheet?.type === "power" ? sheet : sheet?.type === "tidy" ? sheet.from : null });
       },
       skills: () => openSheet({ type: "skills" }),
       skill: (b) => {
@@ -19788,13 +20003,14 @@ root.Forge=Forge;
         const o = M.bag(S()).find((r) => r.item.id === sheet.id);
         if ((o.item.grade === 2 || o.verdict !== "weak") && !b.dataset.sure) return ask(true);
         const r = M.melt(S(), [sheet.id]);
-        sheet = { ...sheet, id: null, ask: false, lead: false };
+        sheet = { ...sheet, id: null, ask: false, lead: false, swap: null, direct: false };
         melted(r);
       },
       no: () => ask(false),
       lock: () => {
         const i = M.find(S(), sheet.id);
         i.locked = !i.locked;
+        sheet.ask = null;
         save();
         drawSheet();
         say(i.locked ? "잠갔다. 분해되지 않는다." : i.grade === 3 || i.set ? "잠금을 풀었다. 그래도 분해되지 않는다." : "잠금을 풀었다.");
@@ -19805,9 +20021,9 @@ root.Forge=Forge;
           back = M.at(M.find(S(), id)) === "stash";
         if (!M.move(S(), id)) return say("창고가 찼다. " + GEAR.stash + "/" + GEAR.stash);
         save();
-        sheet.id = null;
+        Object.assign(sheet, { id: null, swap: null, direct: false });
         render();
-        say(back ? (M.at(M.find(S(), id)) === "over" ? "가방이 차서 넘친 짐에 두었다." : "가방으로 꺼냈다.") : "창고에 넣었다.");
+        say(back ? (M.at(M.find(S(), id)) === "over" ? "가방이 차서 넘친 장비에 두었다." : "가방으로 꺼냈다.") : "창고에 넣었다.");
       },
       over: () => {
         sheet.over = !sheet.over;
@@ -19816,17 +20032,18 @@ root.Forge=Forge;
       },
       only: (b) => {
         const id = b.dataset.tab;
-        Object.assign(sheet, { tab: id === "stash" ? id : null, only: ["all", "stash"].includes(id) ? null : id, id: null, ask: null });
+        Object.assign(sheet, { tab: id === "stash" ? id : null, only: ["all", "stash"].includes(id) ? null : id, id: null, ask: null, swap: null });
         drawSheet();
       },
-      tidy: () => openSheet({ type: "tidy" }),
+      // from 은 가방을 연 내 캐릭터다. 정리하고 돌아온 가방도 그리로 닫힌다.
+      tidy: () => openSheet({ type: "tidy", from: sheet.back }),
       also: () => {
         sheet.rare = !sheet.rare;
         drawSheet();
       },
       meltall: () => {
         const r = M.melt(S(), M.junk(S(), undefined, sheet.rare).items.map((i) => i.id));
-        sheet = { type: "bag" };
+        sheet = { type: "bag", back: sheet.from };
         melted(r);
       },
       meltold: () => {
@@ -19891,7 +20108,7 @@ root.Forge=Forge;
       drag = null;
     }
     root.addEventListener("pointerdown", (e) => {
-      const b = sheet?.type === "bag" && !busy && e.isPrimary && e.target.closest(".lb-cell[data-do=open],.lb-slot[data-id]");
+      const b = sheet?.type === "bag" && !busy && !sheet.id && e.isPrimary && e.target.closest(".lb-cell[data-do=open],.lb-slot[data-id]");
       if (drag) letGo();
       if (b) drag = { b, id: +b.dataset.id, worn: b.dataset.slot, clientX: e.clientX, clientY: e.clientY, timer: setTimeout(() => lift(), 220) };
     });
@@ -19918,8 +20135,8 @@ root.Forge=Forge;
       setTimeout(() => (held = false), 50);
       if (!to) return;
       if (!worn) wear(id, at);
-      else if (worn === "weapon") say("무기는 뺄 수 없다. 다른 무기를 끌어 놓으면 바뀐다.");
-      else if (M.placed(S(), "over").length || M.placed(S(), "bag").length >= GEAR.bag) say("가방이 찼다. 하나를 분해하거나 창고에 넣으면 뺄 수 있다.");
+      else if (worn === "weapon") say("무기는 해제할 수 없다. 다른 무기를 끌어 놓으면 교체된다.");
+      else if (M.placed(S(), "over").length || M.placed(S(), "bag").length >= GEAR.bag) say("가방이 찼다. 하나를 분해하거나 창고에 넣으면 해제할 수 있다.");
       else takeOff(worn);
     });
     root.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -19951,13 +20168,13 @@ root.Forge=Forge;
     return {
       model: M,
       // 정리 화면의 금색 단추가 데려갈 일. 고른 장비가 좋아지는 것이면 그것, 아니면 가장 크게 오르는 일이다. 없으면 null.
-      // { id: 장비 번호, text: "새 갑옷 끼기, 위력 +101" }. 번호는 show 에 그대로 넘긴다.
+      // { id: 장비 번호, text: "새 갑옷 장착, 위력 +101" }. 번호는 show 에 그대로 넘긴다.
       lead(id) {
         const s = S(),
           i = M.find(s, id),
           pick = i && !M.worn(s, i) && M.offer(s, i),
           o = pick && pick.verdict === "up" && pick.cost <= s.shards ? pick : M.recommend(s);
-        return o.saving ? { text: TEXT.saving(o.saving, fmt(o.short)) } : o.type === "go" ? null : { id: o.item.id, wear: !M.worn(s, o.item), text: plain(deed(o)) + ", 위력 +" + fmt(o.gain) };
+        return o.saving ? { text: TEXT.saving(o.saving, fmt(o.short)) } : o.type === "go" ? null : { id: o.item.id, wear: !M.worn(s, o.item), text: (M.worn(s, o.item) ? "강화하면 " : "") + plain(deed(o)) + ", 위력 +" + fmt(o.gain) };
       },
       // 진 화면이 말하는 갈 곳 하나. 지금 열 수 있는 자리가 먼저고, 낄 것이 있으면 그것, 아니면 다음 자리다.
       fallen(id) {
@@ -19971,10 +20188,16 @@ root.Forge=Forge;
       },
       // 장비 하나를 지금 것과 견준 글. 정리 화면도 로비와 같은 "위력 +얼마"로 말한다.
       says(item) {
-        if (M.worn(S(), item)) return "끼고 있다";
+        if (M.worn(S(), item)) return "장착 중";
         const o = M.offer(S(), item);
-        if (o.verdict === "try") return TEXT.other;
+        if (o.verdict === "try" && !(o.gain > 0)) return TEXT.other;
         return o.gain > 0 ? "위력 +" + fmt(o.gain) : o.verdict === "later" ? "강화하면 위력 +" + fmt(o.grown.gain) : "지금 것보다 약하다";
+      },
+      // 정리 화면에서 장비 하나를 보는 카드. 가방의 카드와 같은 것이다. put 은 장착하러 가는 단추의 글이다.
+      peek(item, more) {
+        const on = M.worn(S(), item),
+          { b, heir, say } = on ? { b: item } : dressing(item);
+        return draw.peek({ i: b, tag: on ? "장착 중" : "얻은 장비", say, heir, more, buttons: on ? '<button class="wide" data-peek="close"><b>닫기</b></button>' : '<button class="wide' + (say.gain > 0 ? " hot" : "") + '" data-peek="go"><b>가방에서 보기</b></button>' });
       },
       render,
       close,
@@ -21644,6 +21867,7 @@ root.Forge=Forge;
       return o.verdict === "try" ? 0 : o.gain;
     },
     // 끼었을 때의 그 장비. 가방의 견주는 판과 같은 값을 적으려고 쓴다.
+    peek: (item) => lobby.peek(item),
     dressed: (item) => (lobby.model.worn(state, item) ? item : lobby.model.find(lobby.model.dress(state, item).state, item.id)),
     tries: (item) => lobby.model.offer(state, item).verdict === "try",
     notice: (box) => book.notice(box),
