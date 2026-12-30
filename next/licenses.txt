@@ -197,3 +197,10 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+MUSIC
+"Demonium" - Alexandr Zhelanov (https://www.youtube.com/c/AlexandrZhelanovsMusic) - https://opengameart.org/content/demonium - CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) - Excerpted, looped, reordered, level adjusted
+"Determined Pursuit" - Emma_MA - https://opengameart.org/content/determined-pursuit-epic-orchestra-loop - CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) - Loop start moved, level adjusted
+"Epic Boss Battle" - Juhani Junkala (SubspaceAudio) - https://opengameart.org/content/boss-battle-music - CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) - Level adjusted
+All music was split into parts and encoded to AAC.
