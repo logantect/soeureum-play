@@ -2594,7 +2594,7 @@ html:not([lang="ko"]) .sc-who {
 #loot-note{top:60px}
 #loot-note:not(.show){translate:0 -4px}
 /* 보스의 등장 글이 선 동안 작은 알림은 숨는다. 읽을 것은 한 번에 하나다 */
-#app:has(#wave-say[data-kind="big"]:not([hidden])) :is(#announcement,#loot-note){opacity:0!important}
+#app:has(#wave-say[data-kind="big"]:not([hidden])) :is(#announcement,#loot-note){opacity:0!important;transition:none}
 #minimap{top:78px;right:16px}
 /* 단이는 가운데 선다. 창은 오른쪽에 서서 단이를 덮지 않는다 */
 #camp:not(.win){left:calc(100% - 191px);bottom:22px;width:350px;padding:16px 20px}
@@ -3438,7 +3438,7 @@ html,body{overscroll-behavior:none;touch-action:none}#top{top:var(--it)}#goal,#m
           <button id="reset" data-i18n="set.reset"></button>
           <button id="olds" data-i18n="set.olds"></button>
           <button id="quit" data-i18n="set.quit"></button>
-          <p id="set-note"><span id="save-state"></span><span data-i18n="app.version" data-v="2.3">버전 2.3 베타</span></p>
+          <p id="set-note"><span id="save-state"></span><span data-i18n="app.version" data-v="2.3.1">버전 2.3.1 베타</span></p>
           <button id="resume" class="f-go hot"><b data-i18n="set.resume"></b></button>
           <p id="screen-state"></p>
         </div>
@@ -13814,7 +13814,8 @@ window.FORGE_DATA={"markBonus":0.015,"effects":{"source":"game/core.js stats()",
   const frozen = (s, e) => !!e.el && e.el.frozen > s.t && e.el.iceAt <= s.t;
   const sheet = (W, H, opt) => Object.assign(document.createElement("canvas"), { width: W, height: H }).getContext("2d", opt);
   // 얼음 결 두 장. ice 는 얼음 면(40%)과 흰 금(90%), rime 은 성에의 밝은 결이다. 몸의 크기마다 한 번만 셈한다.
-  const ices = {};
+  let ices = {};
+  root.addEventListener?.("soe-rebake", () => (ices = {}));
   function icing(im, W, H) {
     const t = sheet(W, H, { willReadFrequently: true });
     t.drawImage(im, 4, 4, 192, 192, 0, 0, W, H);
@@ -15117,6 +15118,18 @@ window.SoeTones = (() => {
       for (const id in assets.art) if (id.startsWith("boss-")) late.add(id.slice(5));
       this.load(assets.images || {});
       this.resize();
+      // 그래픽 장치가 끊기면(휴대폰이 앱을 바꾸거나 메모리가 모자랄 때) 구워 둔 2D 판이 모두 빈 판이 된다. 되돌아오면 버리고 다시 굽는다.
+      // WebGL 이 되돌아왔을 때는 gl-batch.js 가 알린다. 판을 구워 쥐고 있는 곳은 모두 soe-rebake 를 듣는다. 원본 그림은 비지 않는다.
+      canvas.addEventListener("contextlost", () => window.dispatchEvent(new Event("soe-lost")));
+      canvas.addEventListener("contextrestored", () => window.dispatchEvent(new Event("soe-rebake")));
+      window.addEventListener("soe-rebake", () => this.rebake());
+    }
+    rebake() {
+      this.cache = {};
+      this.frames = {};
+      this.clods = this.makeClods();
+      this.clumpArt = new WeakMap();
+      this.overPane = this.sooned = this.sheetsOf = null;
     }
     // 그림을 받아 둔다. 뒤에서 따로 받은 묶음은 나중에 한 번 더 부른다.
     // 떨어진 장비가 낀 것보다 나은지는 한 번만 셈해 적어 둔다.
@@ -21300,34 +21313,38 @@ void main(){ o = vec4(0.); }`;
       slot.used = frameNo;
       return slot.c;
     }
-    const white = mk();
-    white.width = white.height = 4;
-    {
-      const q = white.getContext("2d");
-      q.fillStyle = "#fff";
-      q.fillRect(0, 0, 4, 4);
+    let white, disc, round0;
+    function lamps() {
+      white = mk();
+      white.width = white.height = 4;
+      {
+        const q = white.getContext("2d");
+        q.fillStyle = "#fff";
+        q.fillRect(0, 0, 4, 4);
+      }
+      // 한 색으로 채운 작은 타원에 쓰는 흰 원. 반지름 62, 둘레에 두 화소를 비워 가장자리가 부드럽다.
+      disc = mk();
+      disc.width = disc.height = 128;
+      {
+        const q = disc.getContext("2d");
+        q.fillStyle = "#fff";
+        q.arc(64, 64, 62, 0, TAU);
+        q.fill();
+      }
+      // 타격의 빛에 쓰는 둥근 빛. 가운데는 덜 밝다. 한가운데 선 단이가 하얗게 덮이지 않는다.
+      round0 = mk();
+      round0.width = round0.height = 128;
+      {
+        const q = round0.getContext("2d"),
+          p = q.createRadialGradient(64, 64, 0, 64, 64, 64);
+        p.addColorStop(0, "rgba(255,255,255,.3)");
+        p.addColorStop(0.4, "rgba(255,255,255,.6)");
+        p.addColorStop(1, "rgba(255,255,255,0)");
+        q.fillStyle = p;
+        q.fillRect(0, 0, 128, 128);
+      }
     }
-    // 한 색으로 채운 작은 타원에 쓰는 흰 원. 반지름 62, 둘레에 두 화소를 비워 가장자리가 부드럽다.
-    const disc = mk();
-    disc.width = disc.height = 128;
-    {
-      const q = disc.getContext("2d");
-      q.fillStyle = "#fff";
-      q.arc(64, 64, 62, 0, TAU);
-      q.fill();
-    }
-    // 타격의 빛에 쓰는 둥근 빛. 가운데는 덜 밝다. 한가운데 선 단이가 하얗게 덮이지 않는다.
-    const round0 = mk();
-    round0.width = round0.height = 128;
-    {
-      const q = round0.getContext("2d"),
-        p = q.createRadialGradient(64, 64, 0, 64, 64, 64);
-      p.addColorStop(0, "rgba(255,255,255,.3)");
-      p.addColorStop(0.4, "rgba(255,255,255,.6)");
-      p.addColorStop(1, "rgba(255,255,255,0)");
-      q.fillStyle = p;
-      q.fillRect(0, 0, 128, 128);
-    }
+    lamps();
     // 그림이 올라간 자리를 낸다. 처음이면 올린다. 그릴 네모(sx, sy, sw, sh)를 주면 큰 그림은 그 칸만 올린다.
     function entry(im, sx, sy, sw, sh) {
       let en = srcs.get(im);
@@ -21860,12 +21877,22 @@ void main(){ o = vec4(0.); }`;
       ev.preventDefault();
       lost = true;
       Stage.why = "context-lost";
+      window.dispatchEvent(new Event("soe-lost"));
     });
     view.addEventListener("webglcontextrestored", () => {
       try {
         build();
+        // 구워 둔 2D 판도 함께 비었을 수 있다. 모두 버리고 다시 굽는다(render.js 의 rebake).
+        stamps.clear();
+        pool.length = spots.length = due.length = jobs.length = 0;
+        rush.clear();
+        for (const [, map] of opened.splice(0)) map.close?.();
+        lamps();
         lost = false;
         Stage.why = "";
+        // 장치가 죽고 알림이 오기까지 1초 가까이 빈 판을 그리다 탈이 나 꺼졌을 수 있다(webkit). 되돌아왔으니 다시 켠다.
+        Stage.on = true;
+        window.dispatchEvent(new Event("soe-rebake"));
       } catch {
         Stage.on = false;
       }
@@ -21907,6 +21934,8 @@ void main(){ o = vec4(0.); }`;
         draw0.call(this, s);
         close(s);
       } catch (err) {
+        // 장치가 끊겼는데 알림이 아직 안 온 장이다. 빈 판을 읽다 난 탈이므로 끄지 않고 돌아오기를 기다린다.
+        if (gl.isContextLost()) return;
         // 그리다 탈이 나면 끄고 이 장부터 2D 로 그린다. 게임은 멈추지 않는다.
         Stage.on = false;
         Stage.why = "stage-error: " + String(err.stack || err.message || err).slice(0, 400);
@@ -23240,7 +23269,7 @@ void main(){ o = vec4(0.); }`;
     n = (h, k) => { let q = seeds.get(h); if (q == null) seeds.set(h, (q = h.x * 1.3 + h.y * 2.1)); const v = Math.sin(q + k * 78.23) * 43758.5; return v - Math.floor(v); };
 
   // 구운 판을 모양의 이름으로 나누어 쓴다. 같은 모양의 예고는 다시 굽지 않는다. most 를 넘으면 가장 오래 안 쓴 것을 버린다.
-  const shelf = (most) => { const all = new Map(); return (id, make) => { let v = all.get(id); if (v) all.delete(id); else v = make(); if (v) all.set(id, v); if (all.size > most) all.delete(all.keys().next().value); return v; }; };
+  const shelf = (most) => { const all = new Map(); window.addEventListener("soe-rebake", () => all.clear()); return (id, make) => { let v = all.get(id); if (v) all.delete(id); else v = make(); if (v) all.set(id, v); if (all.size > most) all.delete(all.keys().next().value); return v; }; };
   // ---- 맞는 자리의 바탕은 겹친 그을음이다. 떼 아래에 깔고 모양 하나에 한 번만 굽는다. 흩어짐은 모양마다 같다.
   const patches = shelf(16), FINE = 0.8, PAD = 26, shape = (h) => [h.kind, h.r, h.width, h.half, h.band].join();
   const patch = (h) => patches(shape(h), () => soot({ ...h, x: 0, y: 0, angle: 0 }));
@@ -23897,7 +23926,8 @@ void main(){ o = vec4(0.); }`;
     return list;
   }
   // 이 판에서 한 번 셈해 두는 것.
-  const kept = new WeakMap();
+  let kept = new WeakMap();
+  window.addEventListener("soe-rebake", () => (kept = new WeakMap()));
   function plan(R, s) {
     const land = s.land;
     let k = kept.get(land);
@@ -28304,7 +28334,7 @@ void main(){ o = vec4(0.); }`;
   }
   const stone = (n) => '<span class="f-st"><img src="' + F.art.stone + '" alt="' + t("nav.stones") + '">' + n + "</span>",
     rail = (on, dots = {}) =>
-      Object.keys(RAIL).map((id) => '<button data-do="' + id + '" class="' + (on === id ? "on" : "") + '"' + (on === id ? ' aria-current="page"' : "") + '><img src="' + F.art[id] + '" alt=""><span>' + RAIL[id] + "</span>" + (id === "bag" && dots.full && on !== id ? '<em class="f-fill">' + dots.full + "</em>" : dots[id] ? '<i class="f-dot" aria-label="' + dots[id] + '"></i>' : "") + "</button>").join("");
+      Object.keys(RAIL).map((id) => '<button data-do="' + id + '" class="' + (on === id ? "on" : "") + '"' + (on === id ? ' aria-current="page"' : "") + '><img src="' + (F.art[id] || "data:,") + '" alt=""><span>' + RAIL[id] + "</span>" + (id === "bag" && dots.full && on !== id ? '<em class="f-fill">' + dots.full + "</em>" : dots[id] ? '<i class="f-dot" aria-label="' + dots[id] + '"></i>' : "") + "</button>").join("");
   F.html = ({ on = "", title, split = "a", tabs = "", left = "", right = "", full = "", act = "", over = "", bg = "room", cls = "", stones = 0, dots }) =>
     '<div class="f-bg ' + bg + '"></div><header class="f-hdr">' + (on === "lobby" ? "" : '<button class="f-back" data-do="close" aria-label="' + t("common.back") + '">' + root.SoeWords.icon("back") + "</button>") +
     "<h1>" + title + '</h1><nav class="f-tabs' + (stones >= 1e5 ? " tight" : "") + '">' + tabs + '</nav><div class="f-mine">' + stone("<b>" + fmt(stones) + "</b>") + '</div><button class="f-cog' + (on === "set" ? " on" : "") + '" data-do="settings" aria-label="' + t("common.settings") + '">' + COG + "</button></header>" +
@@ -30802,6 +30832,11 @@ root.Forge={ready:null,
         if (map.size > max) map.delete(map.keys().next().value);
         return v;
       };
+    window.addEventListener("soe-rebake", () => {
+      looks.clear();
+      lights.clear();
+      onReady();
+    });
     // 입은 모습 한 장. 차림이 바뀔 때만 다시 겹친다. 덜 읽힌 그림이 있으면 null 이다.
     // 갑옷이 없으면 몸만 그린다. 그림이 없는 무기와 빈손은 무쇠 검을 쥔다.
     function dress(C, s) {
@@ -34554,7 +34589,7 @@ window.SoeOpen?.start();
     icons = {},
     // 이 기기에서 줄인 그리기의 단계(pace.js). 게임 저장과 따로 둔다. 판의 이름표와 함께 적는다. 다른 판에서 적은 값은 버리고 처음부터 다시 잰다.
     paceKey = SoeKeys.at("-pace"),
-    BUILD = "9d79b0a3fb",
+    BUILD = "3c6cbecfe8",
     // n, ms 싸움에서 센 장 수와 시간(설정 화면의 프레임), work 앞 장을 셈하고 그리는 데 든 시간(ms). rule, draw 는 그 가운데 규칙 계산과 그리기, eased 는 그 장에 단계를 바꾸었는가다(fps=1)
     pace = { n: 0, ms: 0, work: 0, turned: false, rule: 0, draw: 0, eased: false };
   // 폰은 화면 배율 2 에서 시작한다. 배율 3 은 그릴 칸이 2.25배라 재 본 폰에서 한 장에 29ms 가 걸렸고, 싸우다 배율을 내리면 그때마다 끊긴다. 폰의 작은 화면에서는 2 와 3 이 거의 같아 보인다.
@@ -34801,7 +34836,44 @@ window.SoeOpen?.start();
     $("boot").classList.remove("done");
   }
   // 기다리는 것이 없을 때만 가림막을 걷는다.
-  const lift = () => waiting || artHeld || landing || $("boot").classList.add("done");
+  const lift = () => waiting || artHeld || landing || mending || $("boot").classList.add("done");
+  // 그래픽 장치가 끊기면 화면이 잠깐 하얗게 비고, 되돌아오면 몸을 다시 굽는다. 그동안 가림막을 띄우고 싸움의 시계를 세운다. 안 보이는 동안 맞지 않는다.
+  // 되돌아오지 않으면 wait 뒤에 2D 로 잇고, 다시 굽는 것도 most 를 넘기지 않는다(밀리초).
+  const MEND = { wait: 4000, most: 4000 };
+  let mending = null,
+    dark = false,
+    lostAt = 0,
+    paints = 0;
+  window.addEventListener("soe-lost", () => {
+    lostAt = performance.now();
+    if (mending) return;
+    let from = null,
+      drawnAt = 0;
+    // 끊긴 동안은 그리지 않는다. 빈 판으로 구운 것이 남지 않는다.
+    dark = true;
+    $("boot").dataset.text = I18n.t("app.loading");
+    $("boot").classList.remove("done");
+    mending = setInterval(() => {
+      const now = performance.now(),
+        S = window.SoeStage;
+      if ((S?.why === "context-lost" || renderer.g.isContextLost?.()) && now - lostAt < MEND.wait) return void ((from = null), (dark = true));
+      if (from == null) {
+        from = now;
+        dark = false;
+        // 되돌아온 알림을 안 주는 기기도 있다. 그래도 빈 판을 버리고 2D 로 잇는다.
+        if (now - lostAt >= MEND.wait) window.dispatchEvent(new Event("soe-rebake"));
+      }
+      if (now - from < MEND.most) {
+        if (state.phase === "battle") while (renderer.stockHerd(state.step)) if (performance.now() - now > 40) return;
+        // 두 장을 그려 보아야 올릴 것이 나온다. 다 올라가면 걷는다.
+        drawnAt ||= paints + 1;
+        if ((state.phase === "battle" && paints < drawnAt + 1) || (S?.on && S.loading?.())) return;
+      }
+      clearInterval(mending);
+      mending = null;
+      lift();
+    }, 50);
+  });
   // 그 판의 그림을 다 받고 들어간다. 안 보이는 몹이나 예고와 싸우지 않는다.
   function withArt(ids, fn) {
     if (artHeld) return;
@@ -36245,7 +36317,7 @@ window.SoeOpen?.start();
       }
     }
     // 그림을 기다리는 동안 야영의 시계도 멈춘다. 가림막 뒤에서 혼자 내려가지 않는다.
-    if (!paused && !busy && !artHeld && !landing) {
+    if (!paused && !busy && !artHeld && !landing && !mending) {
       let v = { ...input };
       if (!drag) {
         v.x =
@@ -36298,16 +36370,17 @@ window.SoeOpen?.start();
     drawn = fam;
     // 큰 글의 자리를 먼저 알려야 같은 장에 그리는 숫자와 이름표가 비킨다.
     waves.tick(state, now, !R.scene() && !falling);
-    if (hall.hidden && !R.still()) {
+    if (hall.hidden && !R.still() && !dark) {
       if (pace.turned) {
         pace.turned = false;
         pace.eased = true;
         eased();
         if (perf) perfLine();
       }
-      if (window.SoeStage) window.SoeStage.veiled = busy || artHeld;
+      if (window.SoeStage) window.SoeStage.veiled = busy || artHeld || !!mending;
       const began = performance.now();
       renderer.draw(R.scene() || state);
+      paints++;
       // 별 가르기의 소리는 그림의 때를 따른다.
       for (const [name, volume] of renderer.cleaveSounds()) sound(name, volume);
       if (falling) {
