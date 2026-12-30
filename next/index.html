@@ -32081,7 +32081,7 @@ window.SoeOpen?.start();
     input = { x: 0, y: 0 },
     icons = {},
     paceKey = SoeKeys.at("-pace"),
-    BUILD = "edca98a581",
+    BUILD = "3e1459ddfa",
     pace = { n: 0, ms: 0, work: 0, turned: false, rule: 0, draw: 0, eased: false };
   const sharp = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 500 ? 2 : 3;
   const ease = SoePace.create({
@@ -32877,7 +32877,8 @@ window.SoeOpen?.start();
       watch.next = C.repeatView(state);
       watch.next.bare = state.bare;
     }
-    if (watch.next && C.repeatSeek(watch.next, at, 12)) {
+    const seekMs = Math.max(12, elapsed * 500);
+    if (watch.next && C.repeatSeek(watch.next, at, seekMs)) {
       Object.assign(watch, { view: watch.next, next: null, done: r.done, over: false, from: r.from });
       watch.view.settings = state.settings;
       noticeUntil = announceUntil = uniqueUntil = levelUntil = 0;
@@ -32890,7 +32891,7 @@ window.SoeOpen?.start();
     if (!v) return;
     if (watch.over || watch.done !== r.done) return void (v.t += elapsed);
     const lag = at - v.t;
-    if (lag > 3) C.repeatSeek(v, at - 0.5, 12);
+    if (lag > 3) C.repeatSeek(v, at - 0.5, seekMs);
     else if (lag > 0) C.advance(v, Math.min(elapsed, stepCap) * (lag > 0.6 ? 1.25 : 1));
     if (v.phase === "battle") return aside(v, () => (events(), cues()));
     const won = v.phase === "won",
