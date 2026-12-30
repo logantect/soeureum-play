@@ -199,12 +199,8 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
------------------------------------------------------------
 MUSIC
------------------------------------------------------------
-"Strings of Hope", "Forces of Nature", "Eternal" by Jesus Diestre (Muted Symphony), https://mutedsymphony.com, CC BY 4.0. Excerpted, looped, level adjusted.
-"WildField", "Raid_FolkMetal", "Firmament3" by PeriTune, https://peritune.com, CC BY 4.0. Cut to loop, level adjusted.
-"Plasma Storm", "Interstellar", "Temple of Madness" by DavidKBD, https://davidkbd.itch.io, CC BY 4.0. Level adjusted.
-"Battle Theme A" by cynicmusic, "Determined Pursuit" by Emma_MA, "Epic Boss Battle" by Juhani Junkala (SubspaceAudio), OpenGameArt.org, CC0 1.0.
-CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
-Sound effects are edited and layered from recordings in the Sonniss #GameAudioGDC bundles.
+"Demonium" - Alexandr Zhelanov (https://www.youtube.com/c/AlexandrZhelanovsMusic) - https://opengameart.org/content/demonium - CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) - Excerpted, looped, reordered, level adjusted
+"Determined Pursuit" - Emma_MA - https://opengameart.org/content/determined-pursuit-epic-orchestra-loop - CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) - Loop start moved, level adjusted
+"Epic Boss Battle" - Juhani Junkala (SubspaceAudio) - https://opengameart.org/content/boss-battle-music - CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) - Level adjusted
+All music was split into parts and encoded to AAC.
