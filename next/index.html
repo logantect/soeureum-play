@@ -1691,7 +1691,11 @@ dialog input:focus-visible {
 #boss-say.show {
   opacity: 1;
 }
+#boss-hud .bossbar.impact {
+  filter: brightness(1.45);
+}
 #boss-hud .bossbar {
+  transform-origin: 50% 36%;
   height: 18px;
   overflow: hidden;
   border: 2px solid #c79bff;
@@ -1700,10 +1704,6 @@ dialog input:focus-visible {
 }
 #boss-hud .bar > #boss-fill {
   background: linear-gradient(#d99bff, #a13df0 45%, #6d1fb0);
-}
-#boss-hud .bar > #boss-lag {
-  background: #fbeaff;
-  transition: width 0.4s 0.35s;
 }
 #boss-hud.open .bossbar > #boss-fill {
   background: linear-gradient(#fff, #e3b4ff 45%, #b25cf5);
@@ -3137,7 +3137,7 @@ html,body{overscroll-behavior:none;touch-action:none}#top{top:var(--it)}#goal,#m
       <div id="boss-hud" hidden>
         <i class="face" aria-hidden="true"></i>
         <div id="boss-name"><span></span> <b></b></div>
-        <div class="bar bossbar"><i id="boss-lag"></i><i id="boss-fill"></i><b id="boss-scar" hidden></b></div>
+        <div class="bar bossbar"><i id="boss-fill"></i><b id="boss-scar" hidden></b></div>
         <small id="boss-say"></small>
       </div>
       <div id="loot-note" role="status"></div>
@@ -3194,7 +3194,7 @@ html,body{overscroll-behavior:none;touch-action:none}#top{top:var(--it)}#goal,#m
           <button id="reset" data-i18n="set.reset"></button>
           <button id="olds" data-i18n="set.olds"></button>
           <button id="quit" data-i18n="set.quit"></button>
-          <p id="set-note"><span id="save-state"></span><span data-i18n="app.version" data-v="2.4.1">버전 2.4.1 베타</span></p>
+          <p id="set-note"><span id="save-state"></span><span data-i18n="app.version" data-v="2.4.2">버전 2.4.2 베타</span></p>
           <button id="resume" class="f-go hot"><b data-i18n="set.resume"></b></button>
           <p id="screen-state"></p>
         </div>
@@ -10292,6 +10292,9 @@ window.FORGE_DATA={"markBonus":0.015,"effects":{"source":"game/core.js stats()",
   const inLight = (s, x, y) => !!s.lights?.some((l) => s.t < l.until && dist(l.x - x, (l.y - y) * FEEL.flat) < l.r);
   function kill(s, e, angle = 0, source = "base") {
     if (e.dead) return;
+    let bars = lastBars.get(s);
+    if (!bars || (bars.length && s.t - bars[0].at > 0.8)) bars = fallenBars(s);
+    bars.push({ e, at: s.t });
     e.dead = true;
     s.kills++;
     s.runKills++;
@@ -10405,6 +10408,8 @@ window.FORGE_DATA={"markBonus":0.015,"effects":{"source":"game/core.js stats()",
       rest = HARD.stagger.rest,
       resting = rest > 0 && at < e.stunFree;
     e.at = e.hit = at;
+    if ((source === "burst" || source === "meteor" || source === "counter") && (isBig(e) || e.kind === "elite"))
+      barImpacts.set(e, s.t);
     if ((!echo || echo.stagger) && !resting && !behind && s.el?.k !== "ice") {
       e.stun = at;
       e.stunFree = at + rest;
@@ -10432,6 +10437,16 @@ window.FORGE_DATA={"markBonus":0.015,"effects":{"source":"game/core.js stats()",
         }
       }
     return selected;
+  }
+  const lastBars = new WeakMap(), barImpacts = new WeakMap();
+  const barImpact = (e) => barImpacts.get(e);
+  function fallenBars(s) {
+    let bars = lastBars.get(s);
+    if (!bars) lastBars.set(s, (bars = []));
+    let n = 0;
+    for (const b of bars) if (s.t - Math.max(b.at, b.e.hit) < 0.48) bars[n++] = b;
+    bars.length = n;
+    return bars;
   }
   const shownHits = new WeakMap(),
     hitNumbers = (s) => shownHits.get(s),
@@ -12632,6 +12647,8 @@ window.FORGE_DATA={"markBonus":0.015,"effects":{"source":"game/core.js stats()",
     hurt,
     fullNums,
     hitNumbers,
+    fallenBars,
+    barImpact,
     shape,
     hitShape,
     FACTS,
@@ -15917,7 +15934,7 @@ window.SoeTones = (() => {
       }
       const guard = full && C.isMid(e) && !e.corpse && !e.asleep;
       if ((elite || guard) && !e.pass)
-        this.tags.push(() => {
+        this.tags.push((bars) => {
           const ink = Math.max(18, this.least()),
             tall = ink + 6;
           g.font = "bold " + ink + "px SoeBody,sans-serif";
@@ -15947,6 +15964,7 @@ window.SoeTones = (() => {
           const bw = guard ? 90 : 50,
             bh = guard ? 8 : 5,
             was = g.globalAlpha;
+          if (bars) return this.drawHealth(s, e, e.x, top, bw, bh, true);
           g.globalAlpha = was * Math.min(ly == null ? 1 : this.yieldTo(x - lw / 2, ly, x + lw / 2, ly + tall), this.yieldTo(e.x - bw / 2, top, e.x + bw / 2, top + bh));
           if (ly != null) {
             this.tagRects.push({ x, y: ly, w: lw, h: tall, e });
@@ -15966,12 +15984,69 @@ window.SoeTones = (() => {
               g.restore();
             }
           }
-          g.fillStyle = "#12091b";
-          g.fillRect(e.x - bw / 2 - 1.5, top - 1.5, bw + 3, bh + 3);
-          g.fillStyle = "#b65cff";
-          g.fillRect(e.x - bw / 2, top, (bw * Math.max(0, e.hp)) / e.maxHp, bh);
           g.globalAlpha = was;
         });
+    }
+    healthBar(s, e, at = e.hit) {
+      const bars = (this.health ||= new WeakMap()),
+        hp = e.dead ? 0 : clamp(e.hp / e.maxHp),
+        big = e.kind === "elite" || C.isBig(e);
+      let m = bars.get(e);
+      if (!m) {
+        m = { hp: 1, from: 1, at: -10, pulse: -10, span: 0.25 };
+        bars.set(e, m);
+      }
+      const left = 1 - clamp((s.t - m.at) / m.span);
+      m.visible = m.hp + (m.from - m.hp) * left * left;
+      if (hp !== m.hp && s.t >= at) {
+        if (big) {
+          const impact = C.barImpact(e);
+          if (m.hp - hp >= 0.035 || impact !== m.impact) m.pulse = s.t;
+          m.impact = impact;
+        }
+        m.span = big && m.pulse === s.t ? 0.4 : 0.25;
+        m.from = m.visible;
+        m.hp = hp;
+        m.at = s.t;
+      }
+      const since = s.t - m.pulse,
+        kick = big && !s.settings.reduced ? clamp(1 - since / 0.28) : 0;
+      m.shake = kick ? 6 * Math.cos(since * 79) * kick : 0;
+      m.grow = 1 + 0.3 * kick * (2 - kick);
+      m.flash = s.t - m.at < 0.05;
+      return m;
+    }
+    drawHealth(s, e, x, y, w, h, big, at = e.hit) {
+      const m = this.healthBar(s, e, at),
+        age = s.t - m.at,
+        alpha = e.dead || big ? 1 : clamp((1.12 - age) / 0.24),
+        g = this.g, left = x - w / 2 + m.shake, edge = big ? 1.5 : 1;
+      if (!alpha || m.visible <= 0) return;
+      if (big) {
+        y -= (m.grow - 1) * h / 2;
+        h *= m.grow;
+      }
+      const was = g.globalAlpha;
+      g.globalAlpha = was * alpha;
+      g.fillStyle = m.flash ? (big ? "#492857" : "#60242d") : big ? "#12091b" : "#1d0b11";
+      g.fillRect(left - edge, y - edge, w + 2 * edge, h + 2 * edge);
+      g.fillStyle = big ? (m.flash ? "#dc94ff" : "#b65cff") : m.flash ? "#ff747a" : "#ea3443";
+      g.fillRect(left, y, e.dead ? w * m.visible : Math.max(2, w * m.visible), h);
+      g.globalAlpha = was;
+    }
+    mobBars(s) {
+      for (const e of s.enemies) {
+        if (e.dead || e.asleep || e.hp >= e.maxHp || !C.NORMAL.includes(e.kind)) continue;
+        this.drawHealth(s, e, e.x, e.y - MOB[lookOf(e)].h * CROWD.scale[e.kind] - 7, 36, 6.6, false);
+      }
+      for (const { e, at } of C.fallenBars(s)) {
+        const hit = Math.max(e.hit, at);
+        if (s.t < hit || (C.isBig(e) && !C.isMid(e))) continue;
+        const mid = C.isMid(e), big = mid || e.kind === "elite";
+        this.drawHealth(s, e, e.x, e.y - MOB[lookOf(e)].h * (CROWD.scale[e.kind] || 1) - 7,
+          mid ? 90 : big ? 50 : 36, mid ? 8 : big ? 5 : 6.6, big, hit);
+      }
+      for (const f of this.tags) f(true);
     }
     hero(s, again = false) {
       this.slid = [0, 0];
@@ -18491,6 +18566,7 @@ window.SoeTones = (() => {
       this.specialFall(s);
       if (s.el) EX.pops(this, s);
       this.potPops(s);
+      this.mobBars(s);
       const total = C.fullNums(s) ? this.nums(s) : null;
       this.actsOver(s);
       this.drops(s);
@@ -32289,7 +32365,7 @@ window.SoeOpen?.start();
     input = { x: 0, y: 0 },
     icons = {},
     paceKey = SoeKeys.at("-pace"),
-    BUILD = "ed4c533bd3",
+    BUILD = "1919afcd19",
     pace = { n: 0, ms: 0, work: 0, turned: false, rule: 0, draw: 0, eased: false };
   const sharp = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 500 ? 2 : 3;
   const ease = SoePace.create({
@@ -32776,7 +32852,16 @@ window.SoeOpen?.start();
     document.documentElement.style.setProperty("--fps", meter.offsetHeight + "px");
   }
   const minimap = SoeMinimap($("minimap"), $("minimap").firstElementChild, renderer, C);
-  let bossArt = null;
+  let bossArt = null, barBoss = null;
+  function paintBossBar(s) {
+    if (!barBoss || $("boss-hud").hidden) return;
+    const m = renderer.healthBar(s, barBoss),
+      front = $("boss-fill"), bar = front.parentElement;
+    front.style.width = m.visible * 100 + "%";
+    if (!m.visible) $("boss-hud").hidden = true;
+    bar.style.transform = m.grow > 1 ? `translateX(${m.shake}px) scaleY(${m.grow})` : "";
+    bar.classList.toggle("impact", m.flash);
+  }
   const waves = SoeWaves({ row: $("goal"), chief: $("boss-hud"), say: $("wave-say"), C, World, renderer, sound });
   const coach = SoeGuide.field({ C, save, sound });
   function bossSay(s, boss) {
@@ -33181,7 +33266,8 @@ window.SoeOpen?.start();
       const who = C.plan(s)?.boss;
       if (who && who !== bossArt && stockRest()) renderer.needBoss(who) && ((bossArt = who), renderer.readyBoss(who, s.step));
       const special = s.enemies.find((e) => C.isBig(e) && !C.isMid(e) && !e.dead);
-      $("boss-hud").hidden = !special;
+      barBoss = special || C.fallenBars(s).find((b) => C.isBig(b.e) && !C.isMid(b.e))?.e;
+      $("boss-hud").hidden = !barBoss;
       if (special) {
         $("goal").hidden = true;
         const [name, lv] = $("boss-name").children;
@@ -33191,7 +33277,6 @@ window.SoeOpen?.start();
         $("boss-hud").dataset.who = special.who || special.kind;
         $("boss-hud").classList.toggle("open", special.open > 0);
         bossSay(s, special);
-        $("boss-fill").style.width = $("boss-lag").style.width = (special.hp / special.maxHp) * 100 + "%";
         const scar = special.kind === "boss" ? s.scars?.[R.scarOf(s)] : null;
         $("boss-scar").hidden = !scar;
         if (scar) $("boss-scar").style.left = scar * 100 + "%";
@@ -33957,6 +34042,7 @@ window.SoeOpen?.start();
       ui();
       uiAt = now;
     }
+    paintBossBar(state);
   }
   window.SoeGame = {
     C,
