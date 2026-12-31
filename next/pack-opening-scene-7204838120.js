@@ -1,5 +1,5 @@
 
-(() => { const css = document.createElement("style"); css.textContent = "#first-scene{position:fixed;inset:0;z-index:80;overflow:hidden;background:#04060c;color:var(--cream);touch-action:none;user-select:none;-webkit-user-select:none;--w:min(100cqw,219cqh)}\n#first-scene.out{opacity:0;pointer-events:none;transition:opacity .35s .2s}\n@container game (min-aspect-ratio:19/10) and (max-aspect-ratio:5/2){#first-scene{--w:max(100cqw,219cqh)}}\n.fs-view,.fs-cut{position:absolute;inset:0;overflow:hidden}\n.fs-cut{display:grid;place-items:center}\n.fs-pic{position:relative;flex:none;width:var(--w);aspect-ratio:219/100;will-change:transform}\n.fs-pic>img{display:block;width:100%;height:100%}\n.fs-pic>i{position:absolute;pointer-events:none}\n.fs-glow{aspect-ratio:1;translate:-50% -50%;opacity:0}\n.fs-spark{width:3px;height:3px;border-radius:50%;background:currentColor;box-shadow:0 0 6px 1px currentColor;opacity:0}\n.fs-flake{width:3px;height:3px;border-radius:50%;background:currentColor}\n.fs-night,.fs-alone{inset:0;opacity:0}\n.fs-night{background:linear-gradient(#020308 40%,#02030899)}\n.fs-alone{background:radial-gradient(ellipse 27% 85% at 43% 62%,#050a1600 38%,#050a1699 62%,#050a16f5 100%)}\n.fs-sky{left:43.6%;top:5%;width:46.5%;height:13.5%;transform-origin:100% 50%;background:#081018;mask:linear-gradient(#0000,#000 28%,#000 76%,#0000),linear-gradient(90deg,#0000,#000 9%);mask-composite:intersect}\n.fs-say{position:absolute;left:0;right:0;bottom:max(24px,calc(var(--ib) + 14px));margin:0 24px;text-align:center;font:900 max(22px,3.4cqh)/1.3 var(--body);text-shadow:0 0 3px #000,0 0 3px #000,0 2px 10px #000}\n.fs-say.near{right:auto;left:max(20px,calc(50% - var(--w)*.47),calc(var(--il) + 8px));margin:0}\n.fs-skip{position:absolute;right:max(10px,var(--ir));bottom:max(8px,var(--ib));min-height:44px;padding:6px 12px;border:0;background:none;box-shadow:none;color:#dfe5f2;font:500 14px var(--body);text-decoration:underline;text-underline-offset:4px;text-shadow:0 0 3px #000,0 1px 6px #000}\n.fs-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f1c;animation:fade .35s both}\n.fs-logo{height:max(min(84px,24cqh),15cqh);max-width:80cqw}\n.fs-card small{margin-top:8px;font:700 max(16px,2.4cqh)/1.3 var(--body);color:var(--gold)}\n.fs-card p{display:flex;align-items:center;gap:12px;margin:min(34px,8cqh) 0 0;animation:fade .45s .35s both}\n.fs-card p img{width:52px;height:52px;object-fit:contain}\n.fs-card b{font:900 max(20px,3cqh)/1.3 var(--body)}\n"; document.head.append(css); })();
+(() => { const css = document.createElement("style"); css.textContent = "#first-scene{position:fixed;inset:0;z-index:80;overflow:hidden;background:#04060c;color:var(--cream);touch-action:none;user-select:none;-webkit-user-select:none;--w:min(100cqw,219cqh)}\n#first-scene.out{opacity:0;pointer-events:none;transition:opacity .35s .2s}\n@container game (min-aspect-ratio:19/10) and (max-aspect-ratio:5/2){#first-scene{--w:max(100cqw,219cqh)}}\n.fs-view,.fs-cut{position:absolute;inset:0;overflow:hidden}.fs-view,.fs-say{pointer-events:none}\n.fs-cut{display:grid;place-items:center}\n.fs-pic{position:relative;flex:none;width:var(--w);aspect-ratio:219/100;will-change:transform}\n.fs-pic>img{display:block;width:100%;height:100%}\n.fs-pic>i{position:absolute;pointer-events:none}\n.fs-glow{aspect-ratio:1;translate:-50% -50%;opacity:0}\n.fs-spark{width:3px;height:3px;border-radius:50%;background:currentColor;box-shadow:0 0 6px 1px currentColor;opacity:0}\n.fs-flake{width:3px;height:3px;border-radius:50%;background:currentColor}\n.fs-night,.fs-alone{inset:0;opacity:0}\n.fs-night{background:linear-gradient(#020308 40%,#02030899)}\n.fs-alone{background:radial-gradient(ellipse 27% 85% at 43% 62%,#050a1600 38%,#050a1699 62%,#050a16f5 100%)}\n.fs-sky{left:43.6%;top:5%;width:46.5%;height:13.5%;transform-origin:100% 50%;background:#081018;mask:linear-gradient(#0000,#000 28%,#000 76%,#0000),linear-gradient(90deg,#0000,#000 9%);mask-composite:intersect}\n.fs-say{position:absolute;left:0;right:0;bottom:max(24px,calc(var(--ib) + 14px));margin:0 24px;text-align:center;font:900 max(22px,3.4cqh)/1.3 var(--body);text-shadow:0 0 3px #000,0 0 3px #000,0 2px 10px #000}\n.fs-say.near{right:auto;left:max(20px,calc(50% - var(--w)*.47),calc(var(--il) + 8px));margin:0}\n.fs-skip{position:absolute;right:max(10px,var(--ir));bottom:max(8px,var(--ib));min-height:44px;padding:6px 12px;border:0;background:none;box-shadow:none;color:#dfe5f2;font:500 14px var(--body);text-decoration:underline;text-underline-offset:4px;text-shadow:0 0 3px #000,0 1px 6px #000}\n.fs-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f1c;animation:fade .35s both}\n.fs-logo{height:max(min(84px,24cqh),15cqh);max-width:80cqw}\n.fs-card small{margin-top:8px;font:700 max(16px,2.4cqh)/1.3 var(--body);color:var(--gold)}\n.fs-card p{display:flex;align-items:center;gap:12px;margin:min(34px,8cqh) 0 0;animation:fade .45s .35s both}\n.fs-card p img{width:52px;height:52px;object-fit:contain}\n.fs-card b{font:900 max(20px,3cqh)/1.3 var(--body)}\n.fs-gate b{margin-top:min(40px,10cqh);animation:fs-wait 1.8s ease-in-out infinite}@keyframes fs-wait{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){.fs-gate b{animation:none}}\n"; document.head.append(css); })();
 (function (root) {
   "use strict";
   const T = root.I18n.t,
@@ -127,6 +127,7 @@
       t = 0, // 그 컷의 시계(초)
       alive = 0, // 장면이 뜬 뒤의 시계(초)
       card = null,
+      gate = null, // 눌러 시작하는 화면
       last = 0,
       done = null,
       sound = null;
@@ -134,11 +135,11 @@
       good = (n) => pics[n]?.complete && pics[n].naturalWidth > 0,
       feed = () => {
         const n = pics.length;
-        if (n < CUTS.length && n <= Math.max(now, 0) + 2 && here(n - 1)) (pics[n] = First.image(n)).decode().catch(() => {});
+        if (n < CUTS.length && (gate || n <= Math.max(now, 0) + 2) && here(n - 1)) (pics[n] = First.image(n)).decode().catch(() => {});
       };
     const open = () => audio.context?.state === "running" && !ctx.muted();
     function hear() {
-      if (sound || !open()) return;
+      if (sound || (gate ? !audio.context || ctx.muted() : !open())) return;
       const g = audio.context.createGain();
       g.gain.value = 2.4;
       g.connect(audio.sfx);
@@ -197,10 +198,24 @@
       box.id = "first-scene";
       box.innerHTML = `<div class="fs-view"></div><p class="fs-say" role="status"></p><button class="fs-skip">${T("open.skip")}</button>`;
       box.addEventListener("pointerdown", (e) => (e.preventDefault(), skip()));
-      box.addEventListener("click", (e) => (e.stopPropagation(), e.detail || skip()));
+      box.addEventListener("pointerup", () => gate && begin());
+      box.addEventListener("click", (e) => (e.stopPropagation(), e.detail || (gate ? begin() : skip())));
       document.body.append(box);
       last = performance.now();
       requestAnimationFrame(tick);
+    }
+    function wait() {
+      gate = document.createElement("div");
+      gate.className = "fs-card fs-gate";
+      gate.innerHTML = `<img class="fs-logo" alt="${T("app.title")}" src="${root.I18n.logo("big")}"><small>${T("app.tagline")}</small><b role="status">${T("first.tap")}</b>`;
+      box.querySelector(".fs-view").replaceChildren(gate);
+      box.querySelector(".fs-skip").hidden = true;
+    }
+    function begin() {
+      gate = null;
+      alive = 0;
+      box.querySelector(".fs-skip").hidden = false;
+      show(0);
     }
     function show(n) {
       const cut = CUTS[n],
@@ -267,7 +282,7 @@
       fn();
     }
     function skip() {
-      if (!box || alive < DEAF) return;
+      if (!box || gate || alive < DEAF) return;
       if (!card) finish();
       else if (t > 0.25) close();
     }
@@ -278,6 +293,7 @@
       last = at;
       t += dt;
       alive += dt;
+      if (gate) return hear(), feed();
       if (card) return void (t >= CARD && close());
       const cut = CUTS[now];
       hear();
@@ -295,7 +311,7 @@
       e.stopImmediatePropagation();
       if (!["Space", "Enter", "Escape"].includes(e.code)) return;
       e.preventDefault();
-      if (!e.repeat) skip();
+      if (!e.repeat) gate ? begin() : skip();
     }
     return {
       heard() {
@@ -303,7 +319,7 @@
         return !sound || !!sound.buffers;
       },
       get at() {
-        return { cut: card ? 0 : now + 1, t, card: !!card, held: pics.filter(Boolean).length, sound: !!sound };
+        return { gate: !!gate, cut: card ? 0 : now + 1, t, card: !!card, held: pics.filter(Boolean).length, sound: !!sound };
       },
       get hungry() {
         return !card && (pics.length < CUTS.length || !here(CUTS.length - 1));
@@ -314,7 +330,7 @@
         addEventListener("keydown", press, true);
         document.addEventListener("visibilitychange", rest);
         mount();
-        show(0);
+        ctx.gate ? wait() : show(0);
       },
     };
   }
