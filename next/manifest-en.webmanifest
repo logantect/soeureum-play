@@ -1,6 +1,7 @@
 {
   "name": "Starcleaver",
   "short_name": "Starcleaver",
+  "description": "Starcleaver: Forge a Sun",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
